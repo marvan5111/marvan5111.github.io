@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C M Marvan Mahamood</title>
+<meta name="claude:search" content="Personal research homepage for a computer science researcher working on vehicle brake and tyre fault detection with traffic simulation, machine learning and local language models. Visitors read the research focus, the featured paper and its abstract, charts of the main results, the paper's figures, the code repository and contact details. It looks like an academic personal website with a dark road-grid hero showing simulated traffic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, quiet: an academic homepage, precise and calm
+   IDEA a traffic-simulation control screen: the SUMO 6x6 grid with faulty cars marked, in road-sign lettering
+   PICTURE the live road grid across the hero, 30% of cars coloured by injected fault
+   COLOUR asphalt band, white ground, brake-heat orange accent, model blues in charts
+   TYPE Overpass 800 (highway-sign letterforms) + Overpass
+   LAYOUT name and links across the top of the band, grid full width beneath; sections as wide two-column bands; phone stacks title, grid, links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111416);--ink:light-dark(#15191c,#e7eaec);--mute:light-dark(#545c63,#a3abb2);--line:light-dark(#dfe3e6,#2a3034);--soft:light-dark(#f3f5f6,#191d20);--road:#1d2124;--heat:light-dark(#d4461d,#ff7448);--rf:light-dark(#9aa3ab,#7c858d);--rfw:light-dark(#6fa8e8,#6fa8e8);--gb:light-dark(#1f5fbf,#5b9bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:21px;line-height:1.25}
+a{color:inherit}p{margin:0 0 14px}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid currentColor;text-decoration:none;font-weight:600;font-size:16px;background:none;color:inherit;cursor:pointer;font-family:inherit}
+.btn:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--heat);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--road);color:#f1f3f4;padding-bottom:28px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;align-items:center;margin-bottom:clamp(28px,4vw,52px)}
+.nav b{font-size:18px}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.nav nav a{text-decoration:none;color:#c9ced2;font-size:16px;padding:8px 0}
+.nav nav a:hover{color:#fff}
+.hero h1{font-size:clamp(38px,6vw,68px);margin-bottom:14px}
+.who{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.aff{color:#c9ced2;margin-bottom:8px}
+.focus{font-size:19px;max-width:40em;color:#f1f3f4}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.links .btn{color:#f1f3f4}
+.scene{margin-top:clamp(24px,3vw,40px);height:clamp(230px,30vw,340px);border-radius:12px;overflow:hidden;background:#24292d}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;color:#c9ced2;font-size:15px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:16px;height:9px;border-radius:3px;display:inline-block}
+@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}.links{justify-content:flex-start}}
+</style>
+<header class="hero band">
+ <div class="wrap">
+  <div class="nav"><b>Marvan Mahamood</b>
+   <nav aria-label="Sections"><a href="#research">Research</a><a href="#publication">Publication</a><a href="#results">Results</a><a href="#figures">Figures</a><a href="#code">Code</a><a href="#contact">Contact</a></nav>
+  </div>
+  <div class="who">
+   <div>
+    <h1>C M Marvan Mahamood</h1>
+    <p class="aff">Department of Computer Science and Engineering, Karunya Institute of Technology and Sciences, Coimbatore, India</p>
+    <p class="focus">I study how vehicle brake and tyre faults can be detected early with machine learning, tested safely in traffic simulation, and explained clearly to drivers and mechanics by language models.</p>
+   </div>
+   <div class="links">
+    <a class="btn" href="mailto:cmmarvanmahamood@gmail.com">Email</a>
+    <a class="btn" href="https://orcid.org/0009-0000-4470-6433">ORCID</a>
+    <a class="btn" href="https://github.com/marvan5111/smartcar-sumo">GitHub</a>
+   </div>
+  </div>
+  <div class="fig scene" role="img" aria-label="A 6 by 6 grid of city streets with cars moving along them; about a third of the cars are coloured to show an injected brake or tyre fault."><svg id="grid"></svg></div>
+  <div class="legend"><span><i style="background:#e9ecef"></i>Normal vehicle</span><span><i style="background:#ff6a3d"></i>Brake fade</span><span><i style="background:#f0c24b"></i>Worn pads</span><span><i style="background:#5aaeff"></i>Slow tyre leak</span><span>30% of simulated vehicles carry one fault</span></div>
+ </div>
+</header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px clamp(28px,5vw,72px)}
+.lead{font-size:19px}
+.ints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;margin:0;padding:0;list-style:none}
+.ints h3{margin-bottom:6px}.ints p{color:var(--mute);margin:0;font-size:16px}
+.people{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:16px;color:var(--mute)}
+.people a{color:var(--ink);font-weight:600}
+@media(max-width:760px){.two,.ints{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="research" class="band">
+ <div class="wrap two">
+  <div>
+   <h2>Detecting faults is the easy part; doing it under realistic conditions is not</h2>
+  </div>
+  <div>
+   <p class="lead">My work connects three things that are usually studied apart: microscopic traffic simulation, component-level fault diagnosis, and natural-language reporting with local large language models.</p>
+   <p>Simulated sensor data are clean, so classifiers trained on them can look nearly perfect. A central aim of my research is to measure how much of that performance survives sensor noise, mild faults, late onset and fleet variation, and to check whether LLM explanations reason correctly rather than only quoting the right numbers.</p>
+   <ul class="ints">
+    <li><h3>Traffic simulation</h3><p>SUMO with TraCI, per-vehicle health models, fault injection that changes how cars brake in traffic.</p></li>
+    <li><h3>Vehicle fault detection</h3><p>Brake fade, pad wear and tyre leaks from on-board signals; history and trend features; predictive maintenance.</p></li>
+    <li><h3>Robustness evaluation</h3><p>Vehicle-level splits and stress tests that show where clean-data accuracy breaks down.</p></li>
+    <li><h3>Trustworthy LLM explanations</h3><p>Grounding versus faithfulness, rubric-based scoring, and prompts that restrict the model's evidence.</p></li>
+   </ul>
+   <p class="people">Working with <a href="https://orcid.org/0000-0002-6925-6480">Dr. A. Kethsy Prabavathy</a>, Assistant Professor, Department of Computer Science and Engineering, Karunya, and <a href="https://orcid.org/0009-0008-6951-6378">Rohan Thomas</a>.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.pub{background:var(--soft)}
+.paper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px clamp(28px,5vw,72px)}
+.paper h3{font-size:clamp(22px,2.2vw,28px);margin:14px 0 12px}
+.meta{color:var(--mute);font-size:16px}
+.meta strong{color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.abs{font-size:16px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:13px;line-height:1.5;overflow-x:auto;margin:0}
+.bib{margin-top:16px}
+.bib[hidden]{display:none}
+.copied{font-size:14px;color:var(--mute);margin-left:4px;align-self:center}
+@media(max-width:760px){.paper{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="publication" class="band pub">
+ <div class="wrap paper">
+  <div>
+   <h2>Featured paper</h2>
+   <h3>Simulation-Based Fault Detection and Generative AI Health Reporting for Vehicle Brakes and Tyres Using SUMO</h3>
+   <p class="meta"><strong>C M Marvan Mahamood</strong>, A. Kethsy Prabavathy and Rohan Thomas</p>
+   <p class="meta">Manuscript prepared for the International Journal of Automotive Science and Technology (IJASTECH), 2026.</p>
+   <div class="acts">
+    <a class="btn" href="https://github.com/marvan5111/smartcar-sumo">Code and data</a>
+    <button class="btn" id="bibBtn" type="button" aria-expanded="false" aria-controls="bib">Cite (BibTeX)</button>
+   </div>
+   <div class="bib" id="bib" hidden>
+    <pre id="bibText">@unpublished{mahamood2026brakes,
+  author = {Mahamood, C. M. Marvan and Prabavathy, A. Kethsy and Thomas, Rohan},
+  title  = {Simulation-Based Fault Detection and Generative AI Health
+            Reporting for Vehicle Brakes and Tyres Using SUMO},
+  note   = {Manuscript prepared for the International Journal of
+            Automotive Science and Technology},
+  year   = {2026}
+}</pre>
+    <div class="acts"><button class="btn" id="copyBib" type="button">Copy</button><span class="copied" id="copyMsg" aria-live="polite"></span></div>
+   </div>
+  </div>
+  <div class="abs">
+   <h3 style="margin-top:0">Abstract</h3>
+   <p>We present a simulation-based framework that detects brake and tyre faults with machine learning and explains them with local large language models (LLMs). A per-vehicle brake and tyre health model is attached to SUMO traffic through TraCI, with three injectable faults: brake fade, worn pads and a slow tyre leak. A random-forest classifier using history features diagnoses 99.3% of 1,091 held-out vehicles correctly on clean data. Under combined realistic conditions (sensor noise, mild faults, late onset and fleet variation) accuracy falls to 73.7%. Adding 30 s trend features with gradient boosting recovers most of the loss in single conditions, such as late onset (95.8% to 98.4%), but not in the combined condition (74.8%). In heavy traffic, alerts from the classifier halve near-miss time for 782 faulty vehicles (−53%, against −59% for perfect detection), at a cost of 14% longer trips. Two local 3B-parameter LLMs, Llama 3.2 and Qwen 2.5, write driver alerts and maintenance reports in under one second on a desktop GPU. With all sensor values in the prompt, only 52% and 40% of their reports give the correct cause without citing unrelated sensors; restricting the prompt to fault-relevant facts raises this to 100% for both. Grounding of numbers, however, depends on the model (0.99–1.00 for Llama, 0.87–0.90 for Qwen). We argue that simulation-based fault-detection studies should report robustness under realistic conditions and evaluate LLM explanations for reasoning, not only for invented values.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.finding{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px clamp(28px,5vw,64px);padding-block:36px;border-top:1px solid var(--line)}
+.finding:first-of-type{border-top:0}
+.finding h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:12px}
+.finding p{color:var(--mute);font-size:16px}
+.big{font-size:clamp(40px,5vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:6px 0 12px;white-space:nowrap}
+.big em{font-style:normal;color:var(--heat)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-bottom:10px}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.dp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 14px;align-items:center;font-size:15px}
+.dp .lab{white-space:nowrap;padding:7px 0}
+.dp .trk{position:relative;height:30px;border-bottom:1px dashed var(--line)}
+.dp .trk b{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--bg)}
+.dp .val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.dp .hot{color:var(--heat)}
+.dp .ax{position:relative;height:22px;font-size:13px;color:var(--mute)}
+.dp .ax span{position:absolute;transform:translateX(-50%)}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 14px;align-items:center;font-size:15px}
+.bars .bar{height:22px;border-radius:4px}
+.bars .v{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;text-align:right}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin-top:22px}
+.facts div{border-top:2px solid var(--ink);padding-top:8px;font-size:14px;color:var(--mute)}
+.facts strong{display:block;font-size:24px;color:var(--ink);white-space:nowrap}
+.db .trk i{position:absolute;top:50%;height:3px;transform:translateY(-50%);background:var(--line)}
+.db .v1{background:var(--bg)!important;border:2.5px solid var(--rf)!important;width:14px!important;height:14px!important}
+.grp{font-weight:800;font-size:15px;margin:18px 0 4px;grid-column:1/-1}
+@media(max-width:760px){.finding{grid-template-columns:minmax(0,1fr)}.dp{font-size:14px}}
+</style>
+<section id="results" class="band">
+ <div class="wrap">
+  <h2 style="margin-bottom:8px">Results</h2>
+  <p style="color:var(--mute);max-width:44em">Three findings from the paper, drawn from its tables. All sensor data are simulated.</p>
+
+  <div class="finding">
+   <div>
+    <h3>Each realistic condition alone costs a few points; together they cost a quarter of the vehicles</h3>
+    <div class="big">99.3% <em>→ 73.7%</em></div>
+    <p>Vehicle-level accuracy of the random forest on clean data, and under the realistic mix of noise, mild faults, 30 s onset and fleet variation. Trend features with gradient boosting recover most single-condition losses but reach only 74.8% in the mix, which points to the limits of the sensing rather than of the model.</p>
+   </div>
+   <div>
+    <div class="key"><span><i style="background:var(--rf)"></i>Random forest</span><span><i style="background:var(--rfw)"></i>RF + 30 s window</span><span><i style="background:var(--gb)"></i>Gradient boosting + window</span></div>
+    <div class="dp" id="robust"></div>
+   </div>
+  </div>
+
+  <div class="finding">
+   <div>
+    <h3>ML alerts halve near-miss time, close to what perfect detection achieves</h3>
+    <div class="big"><em>−53%</em></div>
+    <p>Near-miss time per faulty vehicle in the Heavy scenario (782 faulty vehicles), against −59% for an oracle that detects every fault instantly. The gain comes mainly from longer headway and lower speed, at the cost of 14% longer trips.</p>
+   </div>
+   <div>
+    <div class="bars" id="safety"></div>
+    <div class="facts">
+     <div><strong>99.2%</strong>faulty vehicles detected</div>
+     <div><strong>8.1 s</strong>mean detection delay</div>
+     <div><strong>2.6%</strong>false alarms</div>
+     <div><strong>125 → 142 s</strong>mean trip, faulty vehicles</div>
+    </div>
+   </div>
+  </div>
+
+  <div class="finding">
+   <div>
+    <h3>Correct numbers are not correct reasoning</h3>
+    <div class="big">40% <em>→ 100%</em></div>
+    <p>With every sensor value in the prompt, the LLMs often justified a diagnosis with unrelated sensors while quoting every number correctly. Restricting the prompt to fault-relevant facts fixed the cause in both models, but requiring a severity word first made fewer alerts tell the driver what to do.</p>
+   </div>
+   <div>
+    <div class="key"><span><i style="background:var(--bg);border:2.5px solid var(--rf)"></i>Prompt v1, all sensors</span><span><i style="background:var(--gb)"></i>Prompt v2, fault-relevant facts</span></div>
+    <div class="dp db" id="llm"></div>
+    <p style="margin-top:14px;font-size:15px">Number grounding stayed model-dependent: 0.992 and 1.000 for Llama, 0.902 and 0.871 for Qwen (v1, v2). Reports took under one second each on an RTX 4070.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.gal{background:var(--soft)}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:22px}
+.track figure{flex:0 0 min(100%,760px);scroll-snap-align:start;margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.track img{display:block;width:100%;height:clamp(220px,34vw,380px);object-fit:contain;max-width:100%}
+.track figcaption{color:#3f464c;font-size:15px;margin-top:10px}
+.gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px}
+.ctrl{display:flex;gap:10px}
+</style>
+<section id="figures" class="band gal">
+ <div class="wrap">
+  <div class="gh"><h2>Figures from the paper</h2><div class="ctrl"><button class="btn" id="prev" type="button" aria-label="Previous figure">Previous</button><button class="btn" id="next" type="button" aria-label="Next figure">Next</button></div></div>
+  <div class="track" id="track" tabindex="0" aria-label="Paper figures">
+   <figure><img src="fig1.png" alt="Architecture diagram: SUMO and TraCI feed a sensor and fault model, then ML diagnosis, then a generative AI writer, with feedback paths into SUMO."><figcaption>Figure 1. System architecture: four layers and two feedback paths into SUMO.</figcaption></figure>
+   <figure><img src="fig2.png" alt="Box plots of simulated brake temperature, pad wear and tyre pressure for each fault class."><figcaption>Figure 2. Simulated sensor values by fault class.</figcaption></figure>
+   <figure><img src="fig3.png" alt="Confusion matrix of the random-forest classifier on 24,466 test readings."><figcaption>Figure 3. Confusion matrix of the random-forest classifier on 24,466 test readings, normalised by true class.</figcaption></figure>
+   <figure><img src="fig4.png" alt="Horizontal bar chart of random-forest feature importance, led by pad wear and pressure rate."><figcaption>Figure 4. Random-forest feature importance. History features outrank the raw readings they are built from.</figcaption></figure>
+   <figure><img src="fig5.png" alt="Grouped bar chart of F1 score per fault type under nine sensing conditions."><figcaption>Figure 5. Fault-detection F1 per fault type under nine sensing conditions.</figcaption></figure>
+   <figure><img src="fig6.png" alt="Grouped bar charts of brake-fade and slow-leak F1 by model and condition."><figcaption>Figure 6. F1 for the trend-dependent faults, brake fade and slow leak, by model and condition.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:18px 28px;margin:22px 0 0;padding:0;list-style:none}
+.tools li{border-top:1px solid var(--line);padding-top:10px;font-size:16px;color:var(--mute)}
+.tools strong{display:block;color:var(--ink)}
+.clone{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.clone pre{flex:1 1 22em}
+</style>
+<section id="code" class="band">
+ <div class="wrap two">
+  <div><h2>Code and reproducibility</h2></div>
+  <div>
+   <p class="lead">The simulation, sensor model, experiment and evaluation code is public, with instructions to reproduce every table and figure in the paper.</p>
+   <div class="clone"><pre id="cloneText">git clone https://github.com/marvan5111/smartcar-sumo.git</pre><button class="btn" id="copyClone" type="button">Copy</button><span class="copied" id="cloneMsg" aria-live="polite"></span></div>
+   <ul class="tools">
+    <li><strong>Simulation</strong>SUMO 1.25 and TraCI on a 6 × 6 grid network</li>
+    <li><strong>Diagnosis</strong>scikit-learn random forest, HistGradientBoosting and Isolation Forest</li>
+    <li><strong>Reporting</strong>Llama 3.2 3B and Qwen 2.5 3B, run locally through Ollama</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<style>
+.foot{background:var(--road);color:#f1f3f4}
+.foot .two p{color:#c9ced2}
+.cl{display:grid;gap:12px;font-size:17px}
+.cl a{color:#fff;font-weight:600;overflow-wrap:anywhere}
+.cl span{color:#9aa3ab;font-size:14px;display:block}
+.small{margin-top:36px;color:#9aa3ab;font-size:14px}
+</style>
+<footer id="contact" class="band foot">
+ <div class="wrap two">
+  <div><h2>Contact</h2><p style="margin-top:12px">I am happy to discuss the work, share data or collaborate on vehicle health monitoring and trustworthy AI explanations.</p></div>
+  <div class="cl">
+   <div><span>Email</span><a href="mailto:cmmarvanmahamood@gmail.com">cmmarvanmahamood@gmail.com</a></div>
+   <div><span>ORCID</span><a href="https://orcid.org/0009-0000-4470-6433">0009-0000-4470-6433</a></div>
+   <div><span>Code</span><a href="https://github.com/marvan5111/smartcar-sumo">github.com/marvan5111/smartcar-sumo</a></div>
+   <div><span>Affiliation</span>Department of Computer Science and Engineering, Karunya Institute of Technology and Sciences, Coimbatore 641114, India</div>
+  </div>
+ </div>
+ <div class="wrap small">© 2026 C M Marvan Mahamood</div>
+</footer>
+
+<script>
+{
+const robust=[["Baseline",99.1,99.8,99.8],["Noise 0.5",96.0,96.2,97.1],["Noise 1.0",95.1,94.4,95.3],["Noise 2.0",90.4,93.3,94.2],["Mild 0.5",96.2,97.3,98.7],["Mild 0.25",91.1,92.2,94.7],["Late onset 60 s",95.8,97.1,98.4],["Fleet variation",96.0,99.1,99.8],["Realistic mix",73.7,74.2,74.8]];
+const lo=70,hi=100,pos=v=>((v-lo)/(hi-lo)*100).toFixed(2)+"%";
+const cols=["var(--rf)","var(--rfw)","var(--gb)"];
+const rob=document.getElementById("robust");
+rob.innerHTML=robust.map(r=>{const hot=r[0]==="Realistic mix";return `<div class="lab${hot?" hot":""}">${r[0]}</div><div class="trk">${[1,2,3].map(i=>`<b style="left:${pos(r[i])};background:${cols[i-1]}" title="${r[i]}%"></b>`).join("")}</div><div class="val${hot?" hot":""}">${r[1].toFixed(1)}–${r[3].toFixed(1)}%</div>`}).join("")+`<div></div><div class="ax">${[70,75,80,85,90,95,100].map(t=>`<span style="left:${pos(t)}">${t}%</span>`).join("")}</div><div></div>`;
+
+const safety=[["No AI",4.69,"var(--rf)"],["ML alert",2.22,"var(--heat)"],["Oracle",1.92,"var(--gb)"]];
+const brake=[["No AI",4.25,"var(--rf)"],["ML alert",2.14,"var(--heat)"],["Oracle",2.03,"var(--gb)"]];
+const mx=4.69,row=(a)=>`<div>${a[0]}</div><div><div class="bar" style="width:${(a[1]/mx*100).toFixed(1)}%;background:${a[2]}"></div></div><div class="v">${a[1].toFixed(2)} s</div>`;
+document.getElementById("safety").innerHTML=`<div class="grp">Near-miss time per faulty vehicle</div>`+safety.map(row).join("")+`<div class="grp">Flat-out braking time per faulty vehicle</div>`+brake.map(row).join("");
+
+const llm=[["Correct cause",[["Llama 3.2 3B",52,100],["Qwen 2.5 3B",40,100]]],["Alert tells the driver what to do",[["Llama 3.2 3B",90,27],["Qwen 2.5 3B",76,62]]]];
+const p2=v=>v+"%";
+document.getElementById("llm").innerHTML=llm.map(([g,rows])=>`<div class="grp">${g}</div>`+rows.map(([m,a,b])=>`<div class="lab">${m}</div><div class="trk"><i style="left:${Math.min(a,b)}%;width:${Math.abs(b-a)}%"></i><b class="v1" style="left:${p2(a)}"></b><b style="left:${p2(b)};background:var(--gb)"></b></div><div class="val">${a}% → ${b}%</div>`).join("")).join("")+`<div></div><div class="ax">${[0,25,50,75,100].map(t=>`<span style="left:${t}%">${t}%</span>`).join("")}</div><div></div>`;
+
+const bibBtn=document.getElementById("bibBtn"),bib=document.getElementById("bib");
+bibBtn.addEventListener("click",()=>{const open=bib.hidden;bib.hidden=!open;bibBtn.setAttribute("aria-expanded",String(open))});
+const copy=(srcId,msgId)=>{const msg=document.getElementById(msgId);const t=document.getElementById(srcId).textContent;
+ if(!navigator.clipboard){msg.textContent="Select the text to copy it.";return}
+ navigator.clipboard.writeText(t).then(()=>{msg.textContent="Copied"},()=>{msg.textContent="Select the text to copy it."})};
+document.getElementById("copyBib").addEventListener("click",()=>copy("bibText","copyMsg"));
+document.getElementById("copyClone").addEventListener("click",()=>copy("cloneText","cloneMsg"));
+
+const track=document.getElementById("track");
+const step=d=>{const f=track.querySelector("figure");const w=f?f.getBoundingClientRect().width+18:300;track.scrollBy({left:d*w,behavior:"smooth"})};
+document.getElementById("prev").addEventListener("click",()=>step(-1));
+document.getElementById("next").addEventListener("click",()=>step(1));
+track.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
+
+const svg=document.getElementById("grid"),N=6;
+let seed=20606;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const fc={n:"#e9ecef",f:"#ff6a3d",w:"#f0c24b",l:"#5aaeff"};
+const cars=Array.from({length:44},(_,i)=>{const r=rnd();return{h:i%2===0,line:Math.floor(rnd()*N),t:rnd(),dir:rnd()<.5?1:-1,sp:.018+rnd()*.03,k:r<.1?"f":r<.2?"w":r<.3?"l":"n"}});
+let W=0,H=0,els=[];
+const draw=()=>{W=svg.clientWidth;H=svg.clientHeight;if(!W||!H)return;
+ const gx=W/N,gy=H/N,rw=Math.max(14,Math.min(gx,gy)*.26);
+ let s="";
+ for(let i=0;i<N;i++){const y=(i+.5)*gy,x=(i+.5)*gx;
+  s+=`<rect x="0" y="${y-rw/2}" width="${W}" height="${rw}" fill="#3a4046"/><rect x="${x-rw/2}" y="0" width="${rw}" height="${H}" fill="#3a4046"/>`;}
+ for(let i=0;i<N;i++){const y=(i+.5)*gy,x=(i+.5)*gx;
+  s+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#6b737a" stroke-width="1" stroke-dasharray="7 9"/><line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="#6b737a" stroke-width="1" stroke-dasharray="7 9"/>`;}
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x=(i+.5)*gx,y=(j+.5)*gy;s+=`<rect x="${x-rw/2}" y="${y-rw/2}" width="${rw}" height="${rw}" fill="#454c52"/><circle cx="${x+rw/2+3}" cy="${y-rw/2-3}" r="2.2" fill="${(i+j)%2?"#58c27d":"#e2553a"}"/>`;}
+ const cl=Math.max(9,rw*.62),cw=Math.max(5,rw*.3);
+ s+=cars.map((c,i)=>`<g id="c${i}"><rect x="${-cl/2}" y="${-cw/2}" width="${cl}" height="${cw}" rx="${cw/2.5}" fill="${fc[c.k]}"/>${c.k==="f"?`<circle r="${cw}" fill="#ff6a3d" opacity=".28"/>`:""}</g>`).join("");
+ svg.innerHTML=s;els=cars.map((_,i)=>document.getElementById("c"+i));place(rw);};
+let RW=14;
+const place=(rw)=>{if(rw)RW=rw;const gx=W/N,gy=H/N,off=RW*.22;
+ cars.forEach((c,i)=>{const e=els[i];if(!e)return;
+  if(c.h){const x=c.t*W,y=(c.line+.5)*gy+off*c.dir;e.setAttribute("transform",`translate(${x.toFixed(1)},${y.toFixed(1)})`)}
+  else{const y=c.t*H,x=(c.line+.5)*gx-off*c.dir;e.setAttribute("transform",`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(90)`)}});};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let last=0;
+const tick=ts=>{const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
+ cars.forEach(c=>{const slow=c.k==="n"?1:.8;c.t=(c.t+c.dir*c.sp*slow*dt*(c.h?1:W/Math.max(H,1)*.6)+1)%1});
+ place();requestAnimationFrame(tick)};
+if(!still)requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
