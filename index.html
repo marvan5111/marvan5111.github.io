@@ -3,354 +3,289 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>C M Marvan Mahamood</title>
-<meta name="claude:search" content="Personal research homepage for a computer science researcher working on vehicle brake and tyre fault detection with traffic simulation, machine learning and local language models. Visitors read the research focus, the featured paper and its abstract, charts of the main results, the paper's figures, the code repository and contact details. It looks like an academic personal website with a dark road-grid hero showing simulated traffic.">
+<title>Marvan Mahamood portfolio</title>
+<meta name="claude:search" content="Personal portfolio of a final-year computer science student who builds software systems and machine learning projects. Shows selected projects with measured results, experience, skills, achievements and contact links. Styled like a test report, with pass marks and metrics. Also known as a developer portfolio or software engineer and ML engineer resume site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion, quiet: an academic homepage, precise and calm
-   IDEA a traffic-simulation control screen: the SUMO 6x6 grid with faulty cars marked, in road-sign lettering
-   PICTURE the live road grid across the hero, 30% of cars coloured by injected fault
-   COLOUR asphalt band, white ground, brake-heat orange accent, model blues in charts
-   TYPE Overpass 800 (highway-sign letterforms) + Overpass
-   LAYOUT name and links across the top of the band, grid full width beneath; sections as wide two-column bands; phone stacks title, grid, links */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111416);--ink:light-dark(#15191c,#e7eaec);--mute:light-dark(#545c63,#a3abb2);--line:light-dark(#dfe3e6,#2a3034);--soft:light-dark(#f3f5f6,#191d20);--road:#1d2124;--heat:light-dark(#d4461d,#ff7448);--rf:light-dark(#9aa3ab,#7c858d);--rfw:light-dark(#6fa8e8,#6fa8e8);--gb:light-dark(#1f5fbf,#5b9bff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin-inline:auto}
-h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:21px;line-height:1.25}
-a{color:inherit}p{margin:0 0 14px}
-.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid currentColor;text-decoration:none;font-weight:600;font-size:16px;background:none;color:inherit;cursor:pointer;font-family:inherit}
-.btn:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--heat);outline-offset:2px}
+/* Plan: a portfolio written like a test report. Cool paper, ink navy, one blue accent, green reserved for PASS marks.
+   Layout: left-aligned editorial column, monospace for measured results. */
+:root{
+  --bg:#F2F4F7; --surface:#FFFFFF; --ink:#0E1A2B; --muted:#55627A; --line:#D5DBE5;
+  --accent:#2447F5; --pass:#0E8F5B; --warn:#B45309;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1220; --surface:#121B2E; --ink:#E8EDF7; --muted:#95A3BD; --line:#24314B;
+  --accent:#7C93FF; --pass:#3DD598; --warn:#F5A94B; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0B1220; --surface:#121B2E; --ink:#E8EDF7; --muted:#95A3BD; --line:#24314B;
+  --accent:#7C93FF; --pass:#3DD598; --warn:#F5A94B; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{background:var(--road);color:#f1f3f4;padding-bottom:28px}
-.nav{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;align-items:center;margin-bottom:clamp(28px,4vw,52px)}
-.nav b{font-size:18px}
-.nav nav{display:flex;flex-wrap:wrap;gap:4px 18px}
-.nav nav a{text-decoration:none;color:#c9ced2;font-size:16px;padding:8px 0}
-.nav nav a:hover{color:#fff}
-.hero h1{font-size:clamp(38px,6vw,68px);margin-bottom:14px}
-.who{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end}
-.aff{color:#c9ced2;margin-bottom:8px}
-.focus{font-size:19px;max-width:40em;color:#f1f3f4}
-.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
-.links .btn{color:#f1f3f4}
-.scene{margin-top:clamp(24px,3vw,40px);height:clamp(230px,30vw,340px);border-radius:12px;overflow:hidden;background:#24292d}
-.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;color:#c9ced2;font-size:15px}
-.legend span{display:inline-flex;align-items:center;gap:8px}
-.legend i{width:16px;height:9px;border-radius:3px;display:inline-block}
-@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}.links{justify-content:flex-start}}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;flex-wrap:wrap}
+.nav b{font:700 18px var(--display);letter-spacing:-.01em}
+.nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;font:500 14px var(--mono)}
+.nav a:hover{color:var(--ink)}
 </style>
-<header class="hero band">
- <div class="wrap">
-  <div class="nav"><b>Marvan Mahamood</b>
-   <nav aria-label="Sections"><a href="#research">Research</a><a href="#publication">Publication</a><a href="#results">Results</a><a href="#figures">Figures</a><a href="#code">Code</a><a href="#contact">Contact</a></nav>
-  </div>
-  <div class="who">
-   <div>
-    <h1>C M Marvan Mahamood</h1>
-    <p class="aff">Department of Computer Science and Engineering, Karunya Institute of Technology and Sciences, Coimbatore, India</p>
-    <p class="focus">I study how vehicle brake and tyre faults can be detected early with machine learning, tested safely in traffic simulation, and explained clearly to drivers and mechanics by language models.</p>
-   </div>
-   <div class="links">
-    <a class="btn" href="mailto:cmmarvanmahamood@gmail.com">Email</a>
-    <a class="btn" href="https://orcid.org/0009-0000-4470-6433">ORCID</a>
-    <a class="btn" href="https://github.com/marvan5111/smartcar-sumo">GitHub</a>
-   </div>
-  </div>
-  <div class="fig scene" role="img" aria-label="A 6 by 6 grid of city streets with cars moving along them; about a third of the cars are coloured to show an injected brake or tyre fault."><svg id="grid"></svg></div>
-  <div class="legend"><span><i style="background:#e9ecef"></i>Normal vehicle</span><span><i style="background:#ff6a3d"></i>Brake fade</span><span><i style="background:#f0c24b"></i>Worn pads</span><span><i style="background:#5aaeff"></i>Slow tyre leak</span><span>30% of simulated vehicles carry one fault</span></div>
- </div>
+<header class="wrap nav">
+  <b>CM Marvan Mahamood</b>
+  <nav aria-label="Sections"><ul>
+    <li><a href="#work">work</a></li><li><a href="#experience">experience</a></li><li><a href="#skills">skills</a></li><li><a href="#contact">contact</a></li>
+  </ul></nav>
 </header>
 
 <style>
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px clamp(28px,5vw,72px)}
-.lead{font-size:19px}
-.ints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;margin:0;padding:0;list-style:none}
-.ints h3{margin-bottom:6px}.ints p{color:var(--mute);margin:0;font-size:16px}
-.people{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:16px;color:var(--mute)}
-.people a{color:var(--ink);font-weight:600}
-@media(max-width:760px){.two,.ints{grid-template-columns:minmax(0,1fr)}}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;padding:36px 0 56px}
+.hero h1{font:800 clamp(38px,6vw,68px)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 20px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{max-width:52ch;color:var(--muted);font-size:18px;margin:0 0 24px}
+.tag{font:500 13px var(--mono);color:var(--muted);margin-bottom:16px;display:block}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 18px;border-radius:8px;font:600 15px var(--body);text-decoration:none;border:1px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--accent)}
+.report{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font:400 13.5px/1.9 var(--mono);box-shadow:0 1px 0 var(--line)}
+.report header{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:10px;font-size:12.5px}
+.report button{font:500 12px var(--mono);background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:3px 9px;cursor:pointer}
+.report button:hover{color:var(--ink);border-color:var(--ink)}
+.row{display:flex;gap:10px;align-items:baseline}
+.row i{font-style:normal;color:var(--pass);font-weight:500;min-width:2.6em}
+.row i.w{color:var(--warn)}
+.row span{flex:1;min-width:0}
+.row small{color:var(--muted);font-size:12px;white-space:nowrap}
+.report footer{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px;color:var(--muted);font-size:12.5px}
+.report.play .row{animation:in .35s both}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (max-width:820px){.hero{grid-template-columns:1fr}}
 </style>
-<section id="research" class="band">
- <div class="wrap two">
+<main>
+<section class="wrap hero" aria-labelledby="top">
   <div>
-   <h2>Detecting faults is the easy part; doing it under realistic conditions is not</h2>
-  </div>
-  <div>
-   <p class="lead">My work connects three things that are usually studied apart: microscopic traffic simulation, component-level fault diagnosis, and natural-language reporting with local large language models.</p>
-   <p>Simulated sensor data are clean, so classifiers trained on them can look nearly perfect. A central aim of my research is to measure how much of that performance survives sensor noise, mild faults, late onset and fleet variation, and to check whether LLM explanations reason correctly rather than only quoting the right numbers.</p>
-   <ul class="ints">
-    <li><h3>Traffic simulation</h3><p>SUMO with TraCI, per-vehicle health models, fault injection that changes how cars brake in traffic.</p></li>
-    <li><h3>Vehicle fault detection</h3><p>Brake fade, pad wear and tyre leaks from on-board signals; history and trend features; predictive maintenance.</p></li>
-    <li><h3>Robustness evaluation</h3><p>Vehicle-level splits and stress tests that show where clean-data accuracy breaks down.</p></li>
-    <li><h3>Trustworthy LLM explanations</h3><p>Grounding versus faithfulness, rubric-based scoring, and prompts that restrict the model's evidence.</p></li>
-   </ul>
-   <p class="people">Working with <a href="https://orcid.org/0000-0002-6925-6480">Dr. A. Kethsy Prabavathy</a>, Assistant Professor, Department of Computer Science and Engineering, Karunya, and <a href="https://orcid.org/0009-0008-6951-6378">Rohan Thomas</a>.</p>
-  </div>
- </div>
-</section>
-
-<style>
-.pub{background:var(--soft)}
-.paper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px clamp(28px,5vw,72px)}
-.paper h3{font-size:clamp(22px,2.2vw,28px);margin:14px 0 12px}
-.meta{color:var(--mute);font-size:16px}
-.meta strong{color:var(--ink)}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.abs{font-size:16px}
-pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:13px;line-height:1.5;overflow-x:auto;margin:0}
-.bib{margin-top:16px}
-.bib[hidden]{display:none}
-.copied{font-size:14px;color:var(--mute);margin-left:4px;align-self:center}
-@media(max-width:760px){.paper{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="publication" class="band pub">
- <div class="wrap paper">
-  <div>
-   <h2>Featured paper</h2>
-   <h3>Simulation-Based Fault Detection and Generative AI Health Reporting for Vehicle Brakes and Tyres Using SUMO</h3>
-   <p class="meta"><strong>C M Marvan Mahamood</strong>, A. Kethsy Prabavathy and Rohan Thomas</p>
-   <p class="meta">Manuscript prepared for the International Journal of Automotive Science and Technology (IJASTECH), 2026.</p>
-   <div class="acts">
-    <a class="btn" href="https://github.com/marvan5111/smartcar-sumo">Code and data</a>
-    <button class="btn" id="bibBtn" type="button" aria-expanded="false" aria-controls="bib">Cite (BibTeX)</button>
-   </div>
-   <div class="bib" id="bib" hidden>
-    <pre id="bibText">@unpublished{mahamood2026brakes,
-  author = {Mahamood, C. M. Marvan and Prabavathy, A. Kethsy and Thomas, Rohan},
-  title  = {Simulation-Based Fault Detection and Generative AI Health
-            Reporting for Vehicle Brakes and Tyres Using SUMO},
-  note   = {Manuscript prepared for the International Journal of
-            Automotive Science and Technology},
-  year   = {2026}
-}</pre>
-    <div class="acts"><button class="btn" id="copyBib" type="button">Copy</button><span class="copied" id="copyMsg" aria-live="polite"></span></div>
-   </div>
-  </div>
-  <div class="abs">
-   <h3 style="margin-top:0">Abstract</h3>
-   <p>We present a simulation-based framework that detects brake and tyre faults with machine learning and explains them with local large language models (LLMs). A per-vehicle brake and tyre health model is attached to SUMO traffic through TraCI, with three injectable faults: brake fade, worn pads and a slow tyre leak. A random-forest classifier using history features diagnoses 99.3% of 1,091 held-out vehicles correctly on clean data. Under combined realistic conditions (sensor noise, mild faults, late onset and fleet variation) accuracy falls to 73.7%. Adding 30 s trend features with gradient boosting recovers most of the loss in single conditions, such as late onset (95.8% to 98.4%), but not in the combined condition (74.8%). In heavy traffic, alerts from the classifier halve near-miss time for 782 faulty vehicles (−53%, against −59% for perfect detection), at a cost of 14% longer trips. Two local 3B-parameter LLMs, Llama 3.2 and Qwen 2.5, write driver alerts and maintenance reports in under one second on a desktop GPU. With all sensor values in the prompt, only 52% and 40% of their reports give the correct cause without citing unrelated sensors; restricting the prompt to fault-relevant facts raises this to 100% for both. Grounding of numbers, however, depends on the model (0.99–1.00 for Llama, 0.87–0.90 for Qwen). We argue that simulation-based fault-detection studies should report robustness under realistic conditions and evaluate LLM explanations for reasoning, not only for invented values.</p>
-  </div>
- </div>
-</section>
-
-<style>
-.finding{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px clamp(28px,5vw,64px);padding-block:36px;border-top:1px solid var(--line)}
-.finding:first-of-type{border-top:0}
-.finding h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:12px}
-.finding p{color:var(--mute);font-size:16px}
-.big{font-size:clamp(40px,5vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:6px 0 12px;white-space:nowrap}
-.big em{font-style:normal;color:var(--heat)}
-.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-bottom:10px}
-.key span{display:inline-flex;align-items:center;gap:7px}
-.key i{width:12px;height:12px;border-radius:50%;display:inline-block}
-.dp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 14px;align-items:center;font-size:15px}
-.dp .lab{white-space:nowrap;padding:7px 0}
-.dp .trk{position:relative;height:30px;border-bottom:1px dashed var(--line)}
-.dp .trk b{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--bg)}
-.dp .val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
-.dp .hot{color:var(--heat)}
-.dp .ax{position:relative;height:22px;font-size:13px;color:var(--mute)}
-.dp .ax span{position:absolute;transform:translateX(-50%)}
-.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 14px;align-items:center;font-size:15px}
-.bars .bar{height:22px;border-radius:4px}
-.bars .v{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;text-align:right}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin-top:22px}
-.facts div{border-top:2px solid var(--ink);padding-top:8px;font-size:14px;color:var(--mute)}
-.facts strong{display:block;font-size:24px;color:var(--ink);white-space:nowrap}
-.db .trk i{position:absolute;top:50%;height:3px;transform:translateY(-50%);background:var(--line)}
-.db .v1{background:var(--bg)!important;border:2.5px solid var(--rf)!important;width:14px!important;height:14px!important}
-.grp{font-weight:800;font-size:15px;margin:18px 0 4px;grid-column:1/-1}
-@media(max-width:760px){.finding{grid-template-columns:minmax(0,1fr)}.dp{font-size:14px}}
-</style>
-<section id="results" class="band">
- <div class="wrap">
-  <h2 style="margin-bottom:8px">Results</h2>
-  <p style="color:var(--mute);max-width:44em">Three findings from the paper, drawn from its tables. All sensor data are simulated.</p>
-
-  <div class="finding">
-   <div>
-    <h3>Each realistic condition alone costs a few points; together they cost a quarter of the vehicles</h3>
-    <div class="big">99.3% <em>→ 73.7%</em></div>
-    <p>Vehicle-level accuracy of the random forest on clean data, and under the realistic mix of noise, mild faults, 30 s onset and fleet variation. Trend features with gradient boosting recover most single-condition losses but reach only 74.8% in the mix, which points to the limits of the sensing rather than of the model.</p>
-   </div>
-   <div>
-    <div class="key"><span><i style="background:var(--rf)"></i>Random forest</span><span><i style="background:var(--rfw)"></i>RF + 30 s window</span><span><i style="background:var(--gb)"></i>Gradient boosting + window</span></div>
-    <div class="dp" id="robust"></div>
-   </div>
-  </div>
-
-  <div class="finding">
-   <div>
-    <h3>ML alerts halve near-miss time, close to what perfect detection achieves</h3>
-    <div class="big"><em>−53%</em></div>
-    <p>Near-miss time per faulty vehicle in the Heavy scenario (782 faulty vehicles), against −59% for an oracle that detects every fault instantly. The gain comes mainly from longer headway and lower speed, at the cost of 14% longer trips.</p>
-   </div>
-   <div>
-    <div class="bars" id="safety"></div>
-    <div class="facts">
-     <div><strong>99.2%</strong>faulty vehicles detected</div>
-     <div><strong>8.1 s</strong>mean detection delay</div>
-     <div><strong>2.6%</strong>false alarms</div>
-     <div><strong>125 → 142 s</strong>mean trip, faulty vehicles</div>
+    <span class="tag">final-year B.Tech CSE · Karunya Institute · graduating May 2027</span>
+    <h1 id="top">I build systems that <em>prove</em> they work.</h1>
+    <p>Software engineering and machine learning, written in Python, Java and JavaScript. I test under concurrency, stress the models I train, and report the numbers that go down as well as the ones that go up.</p>
+    <div class="btns">
+      <a class="btn primary" href="#work">See the work</a>
+      <a class="btn" href="https://github.com/marvan5111">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/marvan5111">LinkedIn</a>
     </div>
-   </div>
   </div>
-
-  <div class="finding">
-   <div>
-    <h3>Correct numbers are not correct reasoning</h3>
-    <div class="big">40% <em>→ 100%</em></div>
-    <p>With every sensor value in the prompt, the LLMs often justified a diagnosis with unrelated sensors while quoting every number correctly. Restricting the prompt to fault-relevant facts fixed the cause in both models, but requiring a severity word first made fewer alerts tell the driver what to do.</p>
-   </div>
-   <div>
-    <div class="key"><span><i style="background:var(--bg);border:2.5px solid var(--rf)"></i>Prompt v1, all sensors</span><span><i style="background:var(--gb)"></i>Prompt v2, fault-relevant facts</span></div>
-    <div class="dp db" id="llm"></div>
-    <p style="margin-top:14px;font-size:15px">Number grounding stayed model-dependent: 0.992 and 1.000 for Llama, 0.902 and 0.871 for Qwen (v1, v2). Reports took under one second each on an RTX 4070.</p>
-   </div>
+  <div class="report" id="report" aria-label="Selected results from my projects">
+    <header><span>run: marvan --selected-results</span><button type="button" id="replay">replay</button></header>
+    <div class="row" style="animation-delay:.1s"><i>PASS</i><span>12 simultaneous refunds, none over-refunded</span><small>ledger</small></div>
+    <div class="row" style="animation-delay:.3s"><i>PASS</i><span>28 automated tests, signed webhooks</span><small>java</small></div>
+    <div class="row" style="animation-delay:.5s"><i>PASS</i><span>hidden tests catch memorised fixes</span><small>veribill</small></div>
+    <div class="row" style="animation-delay:.7s"><i>PASS</i><span>2.2M records resolved, no all-pairs scan</span><small>faiss</small></div>
+    <div class="row" style="animation-delay:.9s"><i>PASS</i><span>GEMM kernel at 91% of cuBLAS</span><small>cuda</small></div>
+    <div class="row" style="animation-delay:1.1s"><i class="w">WARN</i><span>classifier 99.3% drops to 74% under stress</span><small>sumo</small></div>
+    <footer>5 passed, 1 warning reported on purpose</footer>
   </div>
- </div>
 </section>
 
 <style>
-.gal{background:var(--soft)}
-.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:22px}
-.track figure{flex:0 0 min(100%,760px);scroll-snap-align:start;margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
-.track img{display:block;width:100%;height:clamp(220px,34vw,380px);object-fit:contain;max-width:100%}
-.track figcaption{color:#3f464c;font-size:15px;margin-top:10px}
-.gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px}
-.ctrl{display:flex;gap:10px}
+.sec{padding:48px 0;border-top:1px solid var(--line)}
+.sec h2{font:700 clamp(26px,3.5vw,36px)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 6px}
+.sec .lead{color:var(--muted);margin:0 0 28px;max-width:60ch}
+.filters{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.filters button{font:500 13px var(--mono);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card[hidden]{display:none}
+.card h3{font:700 21px/1.2 var(--display);margin:0;letter-spacing:-.01em}
+.card .meta{font:400 12.5px var(--mono);color:var(--muted)}
+.card p{margin:0}
+.metric{display:flex;gap:10px;align-items:baseline;border-left:3px solid var(--accent);padding-left:12px}
+.metric b{font:700 28px/1 var(--display);letter-spacing:-.02em}
+.metric span{font-size:14px;color:var(--muted)}
+.card ul{margin:0;padding-left:18px;color:var(--ink);font-size:15px}
+.card li+li{margin-top:4px}
+.stack{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.stack span{font:400 12px var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--muted)}
+.links{display:flex;gap:16px;font:500 14px var(--mono)}
+.card.wide{grid-column:1/-1}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
 </style>
-<section id="figures" class="band gal">
- <div class="wrap">
-  <div class="gh"><h2>Figures from the paper</h2><div class="ctrl"><button class="btn" id="prev" type="button" aria-label="Previous figure">Previous</button><button class="btn" id="next" type="button" aria-label="Next figure">Next</button></div></div>
-  <div class="track" id="track" tabindex="0" aria-label="Paper figures">
-   <figure><img src="fig1.png" alt="Architecture diagram: SUMO and TraCI feed a sensor and fault model, then ML diagnosis, then a generative AI writer, with feedback paths into SUMO."><figcaption>Figure 1. System architecture: four layers and two feedback paths into SUMO.</figcaption></figure>
-   <figure><img src="fig2.png" alt="Box plots of simulated brake temperature, pad wear and tyre pressure for each fault class."><figcaption>Figure 2. Simulated sensor values by fault class.</figcaption></figure>
-   <figure><img src="fig3.png" alt="Confusion matrix of the random-forest classifier on 24,466 test readings."><figcaption>Figure 3. Confusion matrix of the random-forest classifier on 24,466 test readings, normalised by true class.</figcaption></figure>
-   <figure><img src="fig4.png" alt="Horizontal bar chart of random-forest feature importance, led by pad wear and pressure rate."><figcaption>Figure 4. Random-forest feature importance. History features outrank the raw readings they are built from.</figcaption></figure>
-   <figure><img src="fig5.png" alt="Grouped bar chart of F1 score per fault type under nine sensing conditions."><figcaption>Figure 5. Fault-detection F1 per fault type under nine sensing conditions.</figcaption></figure>
-   <figure><img src="fig6.png" alt="Grouped bar charts of brake-fade and slow-leak F1 by model and condition."><figcaption>Figure 6. F1 for the trend-dependent faults, brake fade and slow leak, by model and condition.</figcaption></figure>
+<section class="wrap sec" id="work" aria-labelledby="work-h">
+  <h2 id="work-h">Selected work</h2>
+  <p class="lead">Six projects across software engineering, payments and machine learning. Each one has a number I can defend.</p>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button type="button" data-f="all" aria-pressed="true">all</button>
+    <button type="button" data-f="software" aria-pressed="false">software</button>
+    <button type="button" data-f="ml" aria-pressed="false">ml</button>
   </div>
- </div>
+  <div class="grid">
+    <article class="card wide" data-t="software ml">
+      <div class="meta">Stripe x The Product Folks Hackathon · Dec 2026</div>
+      <h3>VeriBill: AI code fixes you pay for only when proven</h3>
+      <div class="metric"><b>$50 / $1</b><span>per verified fix / per failed attempt</span></div>
+      <p>An AI service that fixes failing Python tests and bills by outcome. A fix counts only if it passes hidden tests the AI never saw.</p>
+      <ul>
+        <li>Sandboxed test runner with time and memory limits catches fixes that only memorise the visible tests.</li>
+        <li>Stripe usage-based billing with duplicate-safe usage events, a signed webhook that writes a proof note on each invoice, and a 7-day warranty refund via credit notes.</li>
+        <li>Deployed live on Render.</li>
+      </ul>
+      <div class="stack"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>Gemini API</span><span>Stripe Billing</span><span>Render</span></div>
+      <div class="links"><a href="https://veribillstripe.onrender.com">live demo</a><a href="https://github.com/marvan5111/VeribillStripe">github</a></div>
+    </article>
+
+    <article class="card" data-t="software">
+      <div class="meta">Java 17 · side project</div>
+      <h3>Mini Payments Ledger</h3>
+      <div class="metric"><b>28 tests</b><span>12 concurrent refunds, none over the limit</span></div>
+      <ul>
+        <li>Idempotency keys return the original result; concurrent duplicates execute once; a reused key with a different body is rejected.</li>
+        <li>Double-entry ledger where transactions must sum to zero.</li>
+        <li>HMAC-SHA256 signed webhooks with replay protection and exponential-backoff retries.</li>
+      </ul>
+      <div class="stack"><span>Java 17</span><span>Javalin</span><span>JUnit 5</span><span>Maven</span></div>
+      <div class="links"><a href="https://github.com/marvan5111/mini-payments-ledger">github</a></div>
+    </article>
+
+    <article class="card" data-t="ml">
+      <div class="meta">Dec 2026 · simulation and LLM evaluation</div>
+      <h3>Brake and tyre fault detection in SUMO</h3>
+      <div class="metric"><b>99.3% → 74%</b><span>accuracy, clean vs 9 stress conditions</span></div>
+      <ul>
+        <li>About 96,600 readings from 4,361 simulated vehicles with three injectable faults.</li>
+        <li>ML alerts cut near-miss time for faulty vehicles by 53% in simulation.</li>
+        <li>A prompt change raised correctly reasoned LLM maintenance reports from 40-52% to 100% across 400 reports.</li>
+      </ul>
+      <div class="stack"><span>Python</span><span>SUMO/TraCI</span><span>scikit-learn</span><span>Ollama</span></div>
+      <div class="links"><a href="https://github.com/marvan5111/smartcar-sumo">github</a></div>
+    </article>
+
+    <article class="card" data-t="ml software">
+      <div class="meta">Fraud detection · explainable</div>
+      <h3>MuleNet</h3>
+      <div class="metric"><b>100% / 92%</b><span>precision / recall, 0 of 15 decoys flagged</span></div>
+      <ul>
+        <li>Graph fan-in/fan-out analysis, rule scoring and an anomaly model behind a FastAPI service and Streamlit demo.</li>
+        <li>Tested on a simulated 2,000-account, 48k-transaction dataset.</li>
+        <li>Ablation of rules-only, anomaly-only and full; documented limitations and a fixed label leak.</li>
+      </ul>
+      <div class="stack"><span>Python</span><span>FastAPI</span><span>NetworkX</span><span>scikit-learn</span><span>Streamlit</span></div>
+    </article>
+
+    <article class="card" data-t="ml">
+      <div class="meta">Amazon ML Challenge finalist</div>
+      <h3>Large-scale entity resolution engine</h3>
+      <div class="metric"><b>2.2M</b><span>records, about 1 GB</span></div>
+      <ul>
+        <li>FAISS similarity search with candidate generation and blocking, avoiding all-pairs comparison.</li>
+        <li>Tuned for precision, recall and F0.5.</li>
+      </ul>
+      <div class="stack"><span>Python</span><span>FAISS</span><span>LightGBM</span></div>
+    </article>
+
+    <article class="card" data-t="ml software">
+      <div class="meta">GPU performance</div>
+      <h3>CUDA GEMM optimization</h3>
+      <div class="metric"><b>91%</b><span>of cuBLAS performance</span></div>
+      <ul>
+        <li>Optimized a matrix-multiplication kernel written in CUDA C/C++.</li>
+      </ul>
+      <div class="stack"><span>CUDA C/C++</span></div>
+    </article>
+  </div>
 </section>
 
 <style>
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:18px 28px;margin:22px 0 0;padding:0;list-style:none}
-.tools li{border-top:1px solid var(--line);padding-top:10px;font-size:16px;color:var(--mute)}
-.tools strong{display:block;color:var(--ink)}
-.clone{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
-.clone pre{flex:1 1 22em}
+.tl{display:grid;gap:0}
+.job{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px dashed var(--line)}
+.job:first-child{border-top:0}
+.job time{font:400 13px var(--mono);color:var(--muted);padding-top:3px}
+.job h3{font:700 18px var(--display);margin:0}
+.job h3 span{font:400 15px var(--body);color:var(--muted)}
+.job p{margin:4px 0 0}
+@media (max-width:620px){.job{grid-template-columns:1fr;gap:4px}}
 </style>
-<section id="code" class="band">
- <div class="wrap two">
-  <div><h2>Code and reproducibility</h2></div>
-  <div>
-   <p class="lead">The simulation, sensor model, experiment and evaluation code is public, with instructions to reproduce every table and figure in the paper.</p>
-   <div class="clone"><pre id="cloneText">git clone https://github.com/marvan5111/smartcar-sumo.git</pre><button class="btn" id="copyClone" type="button">Copy</button><span class="copied" id="cloneMsg" aria-live="polite"></span></div>
-   <ul class="tools">
-    <li><strong>Simulation</strong>SUMO 1.25 and TraCI on a 6 × 6 grid network</li>
-    <li><strong>Diagnosis</strong>scikit-learn random forest, HistGradientBoosting and Isolation Forest</li>
-    <li><strong>Reporting</strong>Llama 3.2 3B and Qwen 2.5 3B, run locally through Ollama</li>
-   </ul>
+<section class="wrap sec" id="experience" aria-labelledby="exp-h">
+  <h2 id="exp-h">Experience</h2>
+  <p class="lead">Product work alongside the coursework.</p>
+  <div class="tl">
+    <div class="job"><time>2026 - present</time><div><h3>Founder and lead developer <span>· Trip Snap</span></h3><p>AI-powered travel app. I own product vision, roadmap and deployment, and built the full stack with React and Node.js/Express.</p></div></div>
+    <div class="job"><time>2025 - present</time><div><h3>Developer <span>· Wanderouz</span></h3><p>AI-powered travel platform. Built the React client and the Node.js/Express server with personalized travel recommendations.</p></div></div>
+    <div class="job"><time>Jan - May 2025</time><div><h3>Full stack development intern <span>· UPSKILL</span></h3><p>Built frontend and backend modules in JavaScript and Python in an agile team using Git. Designed database schemas and optimized SQL queries.</p></div></div>
   </div>
- </div>
 </section>
 
 <style>
-.foot{background:var(--road);color:#f1f3f4}
-.foot .two p{color:#c9ced2}
-.cl{display:grid;gap:12px;font-size:17px}
-.cl a{color:#fff;font-weight:600;overflow-wrap:anywhere}
-.cl span{color:#9aa3ab;font-size:14px;display:block}
-.small{margin-top:36px;color:#9aa3ab;font-size:14px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.skills h3{font:500 13px var(--mono);color:var(--muted);margin:0 0 6px;text-transform:lowercase}
+.skills p{margin:0}
+.ach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.ach div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.ach b{display:block;font:700 17px/1.25 var(--display);margin-bottom:4px}
+.ach span{color:var(--muted);font-size:14px}
+@media (max-width:760px){.skills,.ach{grid-template-columns:1fr}}
 </style>
-<footer id="contact" class="band foot">
- <div class="wrap two">
-  <div><h2>Contact</h2><p style="margin-top:12px">I am happy to discuss the work, share data or collaborate on vehicle health monitoring and trustworthy AI explanations.</p></div>
-  <div class="cl">
-   <div><span>Email</span><a href="mailto:cmmarvanmahamood@gmail.com">cmmarvanmahamood@gmail.com</a></div>
-   <div><span>ORCID</span><a href="https://orcid.org/0009-0000-4470-6433">0009-0000-4470-6433</a></div>
-   <div><span>Code</span><a href="https://github.com/marvan5111/smartcar-sumo">github.com/marvan5111/smartcar-sumo</a></div>
-   <div><span>Affiliation</span>Department of Computer Science and Engineering, Karunya Institute of Technology and Sciences, Coimbatore 641114, India</div>
+<section class="wrap sec" id="skills" aria-labelledby="sk-h">
+  <h2 id="sk-h">Skills and recognition</h2>
+  <p class="lead">GPA 8.1/10 in the merit-based Genius Program.</p>
+  <div class="skills">
+    <div><h3>languages</h3><p>Python, Java, JavaScript, C, SQL, CUDA C/C++</p></div>
+    <div><h3>software and tools</h3><p>FastAPI, Node.js/Express, React, PostgreSQL, Stripe API, Docker, Linux, Git/GitHub, Azure, IBM Cloud</p></div>
+    <div><h3>ml and ai</h3><p>PyTorch, scikit-learn, LightGBM, FAISS, Hugging Face Transformers, Ollama, Gemini API, LLM prompting and evaluation</p></div>
+    <div><h3>practices</h3><p>Unit and concurrency testing, sandboxed execution, ablation and stress testing</p></div>
   </div>
- </div>
- <div class="wrap small">© 2026 C M Marvan Mahamood</div>
-</footer>
+  <div class="ach">
+    <div><b>Winner</b><span>IBM Watsonx Hackathon (IISc + IBM)</span></div>
+    <div><b>Finalist</b><span>Amazon ML Challenge, ElevenLabs Challenge</span></div>
+    <div><b>Certified</b><span>Microsoft Azure; IBM DevOps and Software Engineering; Cisco Networking Academy (Python, IoT, AI, CCNA)</span></div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg);border-radius:16px;padding:36px;margin:24px 0 56px}
+.contact h2{font:800 clamp(28px,4vw,42px)/1.05 var(--display);letter-spacing:-.025em;margin:0 0 10px}
+.contact p{margin:0 0 20px;opacity:.8;max-width:50ch}
+.contact .rows{display:grid;gap:6px;font:400 15px var(--mono)}
+.contact a{color:var(--bg)}
+footer.end{padding:0 0 40px;color:var(--muted);font:400 13px var(--mono)}
+</style>
+<section class="wrap" id="contact" aria-labelledby="ct-h">
+  <div class="contact">
+    <h2 id="ct-h">Looking for SDE and AI/ML roles.</h2>
+    <p>Open to software engineering and machine learning roles from 2027. The fastest way to reach me is email.</p>
+    <div class="rows">
+      <span>cmmarvanmahamood@gmail.com</span>
+      <span>+91 8590069435 · Kannur, Kerala, India</span>
+      <span><a href="https://github.com/marvan5111">github.com/marvan5111</a> · <a href="https://linkedin.com/in/marvan5111">linkedin.com/in/marvan5111</a></span>
+    </div>
+  </div>
+  <footer class="end">Results are as reported in each project's repository. Simulated datasets are labelled as simulated.</footer>
+</section>
+</main>
 
 <script>
-{
-const robust=[["Baseline",99.1,99.8,99.8],["Noise 0.5",96.0,96.2,97.1],["Noise 1.0",95.1,94.4,95.3],["Noise 2.0",90.4,93.3,94.2],["Mild 0.5",96.2,97.3,98.7],["Mild 0.25",91.1,92.2,94.7],["Late onset 60 s",95.8,97.1,98.4],["Fleet variation",96.0,99.1,99.8],["Realistic mix",73.7,74.2,74.8]];
-const lo=70,hi=100,pos=v=>((v-lo)/(hi-lo)*100).toFixed(2)+"%";
-const cols=["var(--rf)","var(--rfw)","var(--gb)"];
-const rob=document.getElementById("robust");
-rob.innerHTML=robust.map(r=>{const hot=r[0]==="Realistic mix";return `<div class="lab${hot?" hot":""}">${r[0]}</div><div class="trk">${[1,2,3].map(i=>`<b style="left:${pos(r[i])};background:${cols[i-1]}" title="${r[i]}%"></b>`).join("")}</div><div class="val${hot?" hot":""}">${r[1].toFixed(1)}–${r[3].toFixed(1)}%</div>`}).join("")+`<div></div><div class="ax">${[70,75,80,85,90,95,100].map(t=>`<span style="left:${pos(t)}">${t}%</span>`).join("")}</div><div></div>`;
-
-const safety=[["No AI",4.69,"var(--rf)"],["ML alert",2.22,"var(--heat)"],["Oracle",1.92,"var(--gb)"]];
-const brake=[["No AI",4.25,"var(--rf)"],["ML alert",2.14,"var(--heat)"],["Oracle",2.03,"var(--gb)"]];
-const mx=4.69,row=(a)=>`<div>${a[0]}</div><div><div class="bar" style="width:${(a[1]/mx*100).toFixed(1)}%;background:${a[2]}"></div></div><div class="v">${a[1].toFixed(2)} s</div>`;
-document.getElementById("safety").innerHTML=`<div class="grp">Near-miss time per faulty vehicle</div>`+safety.map(row).join("")+`<div class="grp">Flat-out braking time per faulty vehicle</div>`+brake.map(row).join("");
-
-const llm=[["Correct cause",[["Llama 3.2 3B",52,100],["Qwen 2.5 3B",40,100]]],["Alert tells the driver what to do",[["Llama 3.2 3B",90,27],["Qwen 2.5 3B",76,62]]]];
-const p2=v=>v+"%";
-document.getElementById("llm").innerHTML=llm.map(([g,rows])=>`<div class="grp">${g}</div>`+rows.map(([m,a,b])=>`<div class="lab">${m}</div><div class="trk"><i style="left:${Math.min(a,b)}%;width:${Math.abs(b-a)}%"></i><b class="v1" style="left:${p2(a)}"></b><b style="left:${p2(b)};background:var(--gb)"></b></div><div class="val">${a}% → ${b}%</div>`).join("")).join("")+`<div></div><div class="ax">${[0,25,50,75,100].map(t=>`<span style="left:${t}%">${t}%</span>`).join("")}</div><div></div>`;
-
-const bibBtn=document.getElementById("bibBtn"),bib=document.getElementById("bib");
-bibBtn.addEventListener("click",()=>{const open=bib.hidden;bib.hidden=!open;bibBtn.setAttribute("aria-expanded",String(open))});
-const copy=(srcId,msgId)=>{const msg=document.getElementById(msgId);const t=document.getElementById(srcId).textContent;
- if(!navigator.clipboard){msg.textContent="Select the text to copy it.";return}
- navigator.clipboard.writeText(t).then(()=>{msg.textContent="Copied"},()=>{msg.textContent="Select the text to copy it."})};
-document.getElementById("copyBib").addEventListener("click",()=>copy("bibText","copyMsg"));
-document.getElementById("copyClone").addEventListener("click",()=>copy("cloneText","cloneMsg"));
-
-const track=document.getElementById("track");
-const step=d=>{const f=track.querySelector("figure");const w=f?f.getBoundingClientRect().width+18:300;track.scrollBy({left:d*w,behavior:"smooth"})};
-document.getElementById("prev").addEventListener("click",()=>step(-1));
-document.getElementById("next").addEventListener("click",()=>step(1));
-track.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
-
-const svg=document.getElementById("grid"),N=6;
-let seed=20606;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const fc={n:"#e9ecef",f:"#ff6a3d",w:"#f0c24b",l:"#5aaeff"};
-const cars=Array.from({length:44},(_,i)=>{const r=rnd();return{h:i%2===0,line:Math.floor(rnd()*N),t:rnd(),dir:rnd()<.5?1:-1,sp:.018+rnd()*.03,k:r<.1?"f":r<.2?"w":r<.3?"l":"n"}});
-let W=0,H=0,els=[];
-const draw=()=>{W=svg.clientWidth;H=svg.clientHeight;if(!W||!H)return;
- const gx=W/N,gy=H/N,rw=Math.max(14,Math.min(gx,gy)*.26);
- let s="";
- for(let i=0;i<N;i++){const y=(i+.5)*gy,x=(i+.5)*gx;
-  s+=`<rect x="0" y="${y-rw/2}" width="${W}" height="${rw}" fill="#3a4046"/><rect x="${x-rw/2}" y="0" width="${rw}" height="${H}" fill="#3a4046"/>`;}
- for(let i=0;i<N;i++){const y=(i+.5)*gy,x=(i+.5)*gx;
-  s+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#6b737a" stroke-width="1" stroke-dasharray="7 9"/><line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="#6b737a" stroke-width="1" stroke-dasharray="7 9"/>`;}
- for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x=(i+.5)*gx,y=(j+.5)*gy;s+=`<rect x="${x-rw/2}" y="${y-rw/2}" width="${rw}" height="${rw}" fill="#454c52"/><circle cx="${x+rw/2+3}" cy="${y-rw/2-3}" r="2.2" fill="${(i+j)%2?"#58c27d":"#e2553a"}"/>`;}
- const cl=Math.max(9,rw*.62),cw=Math.max(5,rw*.3);
- s+=cars.map((c,i)=>`<g id="c${i}"><rect x="${-cl/2}" y="${-cw/2}" width="${cl}" height="${cw}" rx="${cw/2.5}" fill="${fc[c.k]}"/>${c.k==="f"?`<circle r="${cw}" fill="#ff6a3d" opacity=".28"/>`:""}</g>`).join("");
- svg.innerHTML=s;els=cars.map((_,i)=>document.getElementById("c"+i));place(rw);};
-let RW=14;
-const place=(rw)=>{if(rw)RW=rw;const gx=W/N,gy=H/N,off=RW*.22;
- cars.forEach((c,i)=>{const e=els[i];if(!e)return;
-  if(c.h){const x=c.t*W,y=(c.line+.5)*gy+off*c.dir;e.setAttribute("transform",`translate(${x.toFixed(1)},${y.toFixed(1)})`)}
-  else{const y=c.t*H,x=(c.line+.5)*gx-off*c.dir;e.setAttribute("transform",`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(90)`)}});};
-const ro=new ResizeObserver(draw);ro.observe(svg);
-const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let last=0;
-const tick=ts=>{const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
- cars.forEach(c=>{const slow=c.k==="n"?1:.8;c.t=(c.t+c.dir*c.sp*slow*dt*(c.h?1:W/Math.max(H,1)*.6)+1)%1});
- place();requestAnimationFrame(tick)};
-if(!still)requestAnimationFrame(tick);
-}
+(function(){
+  var btns=document.querySelectorAll('.filters button'),cards=document.querySelectorAll('.card');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    var f=b.getAttribute('data-f');
+    cards.forEach(function(c){c.hidden=!(f==='all'||c.getAttribute('data-t').split(' ').indexOf(f)>-1)});
+  })});
+  var r=document.getElementById('report');
+  document.getElementById('replay').addEventListener('click',function(){
+    r.classList.remove('play');void r.offsetWidth;r.classList.add('play');
+  });
+})();
 </script>
 </body>
 </html>
