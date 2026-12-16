@@ -123,13 +123,28 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </style>
 <section class="wrap sec" id="work" aria-labelledby="work-h">
   <h2 id="work-h">Selected work</h2>
-  <p class="lead">Six projects across software engineering, payments and machine learning. Each one has a number I can defend.</p>
+  <p class="lead">Seven projects across software engineering, distributed systems, payments and machine learning. Each one has a number I can defend.</p>
   <div class="filters" role="group" aria-label="Filter projects">
     <button type="button" data-f="all" aria-pressed="true">all</button>
     <button type="button" data-f="software" aria-pressed="false">software</button>
     <button type="button" data-f="ml" aria-pressed="false">ml</button>
   </div>
   <div class="grid">
+    <article class="card wide" data-t="software ml">
+      <div class="meta">Rust · distributed systems · 2026</div>
+      <h3>ShardSearch: a distributed vector search engine, built from scratch</h3>
+      <div class="metric"><b>FAISS parity</b><span>on SIFT1M (1M vectors), 1.4x faster index build, 0.99 recall at 1.4 ms over gRPC</span></div>
+      <p>The HNSW index, durable storage, sharding and replicated failover are all written from scratch in Rust, then tested by killing real processes.</p>
+      <ul>
+        <li>HNSW query throughput within 3-5% of FAISS at equal recall (0.90 to 0.99, one thread). The README also states where it is behind: recall per unit of search effort is slightly lower.</li>
+        <li>Write-ahead log with checksums and torn-write recovery; kill -9 tests confirm no acknowledged insert is lost.</li>
+        <li>Sharding with a stateless router: 3.7x write throughput on 4 shards, 5.7x on 8.</li>
+        <li>Replication with epoch fencing and automatic leader failover (130 to 210 ms): killing the leader under 8 concurrent writers lost no acknowledged write. 51 tests, Docker Compose cluster, CI, RAG demo.</li>
+      </ul>
+      <div class="stack"><span>Rust</span><span>tokio</span><span>gRPC</span><span>HNSW</span><span>Docker</span><span>GitHub Actions</span></div>
+      <div class="links"><a href="https://github.com/marvan5111/shardsearch">github</a></div>
+    </article>
+
     <article class="card wide" data-t="software ml">
       <div class="meta">Stripe x The Product Folks Hackathon · Dec 2026</div>
       <h3>VeriBill: AI code fixes you pay for only when proven</h3>
