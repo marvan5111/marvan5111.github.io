@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShardSearch case study | CM Marvan Mahamood</title>
+<meta name="description" content="How I built a distributed vector search engine in Rust: HNSW at parity with FAISS, a checksummed write-ahead log, sharding, and replicated failover tested by killing real processes.">
+<link rel="canonical" href="https://marvan5111.github.io/case-shardsearch.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ShardSearch case study | CM Marvan Mahamood">
+<meta property="og:description" content="How I built a distributed vector search engine in Rust: HNSW at parity with FAISS, a checksummed write-ahead log, sharding, and replicated failover tested by killing real processes.">
+<meta property="og:url" content="https://marvan5111.github.io/case-shardsearch.html">
+<meta property="og:image" content="https://marvan5111.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="How I built a distributed vector search engine in Rust: HNSW at parity with FAISS, a checksummed write-ahead log, sharding, and replicated failover tested by killing real processes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap nav">
+  <a class="brand" href="index.html">CM Marvan Mahamood</a>
+  <nav aria-label="Sections"><ul>
+    <li><a href="index.html#work">work</a></li><li class="hide-s"><a href="index.html#experience">experience</a></li><li class="hide-s"><a href="index.html#skills">skills</a></li><li><a href="index.html#contact">contact</a></li>
+    <li><button type="button" class="theme" id="theme" aria-label="Switch colour theme">dark</button></li>
+  </ul></nav>
+</div></div>
+<main id="main">
+<section class="wrap case-head">
+  <a class="crumb" href="index.html#work">&larr; all projects</a>
+  <h1>ShardSearch: a distributed vector search engine, built from scratch</h1>
+  <p>Rust, from the HNSW index up to replicated failover. The goal was not to beat a mature system but to understand each layer well enough to break it and measure what happens. Here is what held up, and what did not.</p>
+  <div class="btns"><a class="btn primary" href="https://github.com/marvan5111/shardsearch">Source on GitHub</a><a class="btn" href="index.html#contact">Get in touch</a></div>
+  <div class="facts">
+    <div><b>3-5%</b><span>ahead of FAISS HNSW, which is parity (single run)</span></div>
+    <div><b>472</b><span>acknowledged writes, none lost, leader killed</span></div>
+    <div><b>130-210 ms</b><span>leader kill to first successful write</span></div>
+    <div><b>51</b><span>automated tests</span></div>
+  </div>
+</section>
+
+<section class="wrap sec"><div class="prose">
+  <h2>Architecture</h2>
+  <p>A stateless router sits in front of shards. Each shard is a replicated group with one leader and followers. Inside every node, a write goes to a checksummed write-ahead log first, then into the HNSW index; on restart the log is replayed.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 760 260" role="img" aria-label="Client to router to two shards, each with a leader and two followers">
+      <rect class="box" x="10" y="100" width="110" height="52" rx="8"/><text x="65" y="130" text-anchor="middle" font-size="13">client (gRPC)</text>
+      <rect class="hl" x="170" y="90" width="150" height="72" rx="8"/><text x="245" y="118" text-anchor="middle" font-size="13">router</text><text class="mut" x="245" y="136" text-anchor="middle" font-size="11">stateless, also the</text><text class="mut" x="245" y="150" text-anchor="middle" font-size="11">failover coordinator</text>
+      <path class="ln" d="M120 126H170"/>
+      <rect class="box" x="400" y="20" width="350" height="100" rx="8" stroke-dasharray="5 4"/><text class="mut" x="412" y="40" font-size="11">shard 0 (replicated group)</text>
+      <rect class="hl" x="420" y="52" width="90" height="46" rx="6"/><text x="465" y="80" text-anchor="middle" font-size="12">leader</text>
+      <rect class="box" x="540" y="52" width="90" height="46" rx="6"/><text x="585" y="80" text-anchor="middle" font-size="12">follower</text>
+      <rect class="box" x="645" y="52" width="90" height="46" rx="6"/><text x="690" y="80" text-anchor="middle" font-size="12">follower</text>
+      <rect class="box" x="400" y="140" width="350" height="100" rx="8" stroke-dasharray="5 4"/><text class="mut" x="412" y="160" font-size="11">shard 1 (replicated group)</text>
+      <rect class="hl" x="420" y="172" width="90" height="46" rx="6"/><text x="465" y="200" text-anchor="middle" font-size="12">leader</text>
+      <rect class="box" x="540" y="172" width="90" height="46" rx="6"/><text x="585" y="200" text-anchor="middle" font-size="12">follower</text>
+      <rect class="box" x="645" y="172" width="90" height="46" rx="6"/><text x="690" y="200" text-anchor="middle" font-size="12">follower</text>
+      <path class="ln" d="M320 115L420 78M320 138L420 196"/>
+      <path class="ln" d="M510 75H540M630 75H645M510 195H540M630 195H645" stroke-dasharray="3 3"/>
+    </svg>
+    <figcaption>Inserts go round-robin to one shard. Searches fan out to every shard and merge the top-k lists. Global ids are (shard &lt;&lt; 32) | local id, so the router keeps no state.</figcaption>
+  </figure>
+
+  <h2>1. Is the index as good as FAISS?</h2>
+  <p>I wrote HNSW from scratch and compared it with FAISS on SIFT1M (1,000,000 vectors, 128 dimensions), one thread each, same M=16 and efConstruction=200, recall@10 against an exact scan, on an Intel Core i7-14700.</p>
+  <table class="tbl"><thead><tr><th>recall@10</th><th>ShardSearch q/s</th><th>FAISS q/s (batched)</th><th>ratio</th></tr></thead><tbody>
+    <tr><td>0.90</td><td>5,767</td><td>5,496</td><td>1.05x</td></tr>
+    <tr><td>0.95</td><td>3,692</td><td>3,577</td><td>1.03x</td></tr>
+    <tr><td>0.97</td><td>2,965</td><td>2,830</td><td>1.05x</td></tr>
+    <tr><td>0.99</td><td>1,675</td><td>1,622</td><td>1.03x</td></tr>
+  </tbody></table>
+  <p>This is one run, so a 3 to 5% gap is inside the noise. The honest summary is parity. Index build took 669 s against FAISS's 941 s (1.4 times faster, one thread each). Where it is behind: at the same <code>ef</code> its recall is 0.5 to 1.5 points lower (0.913 against 0.926 at ef=40), so the graph is slightly less accurate per unit of search effort.</p>
+  <h3>How the first version lost, and what fixed it</h3>
+  <p>The first version stored links as nested vectors, so every neighbour lookup chased pointers, and it allocated fresh heaps on each query. It was 1.4 to 2.2 times slower than FAISS. I put layer-0 links in one flat array, reused search buffers per thread, and prefetched neighbour vectors before computing distances. Same graph and recall, 1.5 to 2.3 times the throughput.</p>
+  <div class="callout"><b>A MISTAKE I FOUND</b><p>An early benchmark generated queries from different cluster centres than the data, so recall looked far lower (0.56 at ef=40 instead of 0.99). The generator now shares centres between data and queries, and a test checks it.</p></div>
+
+  <h2>2. Does it survive crashes?</h2>
+  <p>Every insert is appended to a write-ahead log (length, CRC32, payload) and fsynced before the reply. Recovery replays the log and stops at the first short or corrupt record, then truncates there so a torn write can never sit in front of later writes. Rebuilding from the log is deterministic, and a test checks that the rebuilt index returns identical results.</p>
+  <ul>
+    <li>Insert 300 vectors, <code>kill -9</code>, restart: all 300 are present.</li>
+    <li>Append half a record, restart: the partial record is dropped and reported, and the next insert still gets the correct id.</li>
+    <li>Eight concurrent writers, kill mid-run: every insert that was acknowledged is present afterwards.</li>
+  </ul>
+  <p>Making every write durable cost about 42% of insert throughput in my setup. These tests prove survival of a process crash, not of power loss, which depends on the disk honouring fsync.</p>
+
+  <h2>3. Sharding</h2>
+  <p>Writes to one node queue behind a single lock. Each shard has its own, so writes to different shards run in parallel. On a 28-thread machine with 32 concurrent clients:</p>
+  <figure class="fig">
+    <svg viewBox="0 0 600 220" role="img" aria-label="Insert throughput: single node 2411, 4 shards 8919, 8 shards 13664">
+      <text class="mut" x="20" y="16" font-size="12">inserts per second, 100,000 vectors</text>
+<rect class="bar" x="28" y="155" width="171" height="25" rx="3"/>
+<text x="113" y="149" text-anchor="middle" font-size="12">2411</text>
+<text class="mut" x="113" y="200" text-anchor="middle" font-size="12">1 node</text>
+<rect class="bar" x="215" y="88" width="171" height="92" rx="3"/>
+<text x="300" y="82" text-anchor="middle" font-size="12">8919</text>
+<text class="mut" x="300" y="200" text-anchor="middle" font-size="12">4 shards</text>
+<rect class="bar" x="401" y="39" width="171" height="141" rx="3"/>
+<text x="486" y="33" text-anchor="middle" font-size="12">13664</text>
+<text class="mut" x="486" y="200" text-anchor="middle" font-size="12">8 shards</text>
+    </svg>
+    <figcaption>1.0x, 3.7x and 5.7x. Below linear because the router and the load generator share the same CPUs.</figcaption>
+  </figure>
+  <p>Sharding did not make searches faster. Every query goes to every shard, and HNSW search time grows only slowly with index size, so on a 2-core machine search throughput fell as shards were added. Sharding buys capacity and parallel writes. I wrote that in the README rather than leave the chart to imply otherwise.</p>
+
+  <h2>4. Replication and failover</h2>
+  <p>Each shard is a group with one leader. The leader acknowledges a write only after at least one follower has stored it, so an acknowledged write exists on two nodes. Every leader change gets a higher epoch, saved on disk, and nodes reject anything from an older epoch, so a replaced leader cannot get a write through. A follower whose log has diverged is repaired by finding the last agreeing entry and replaying from there. The router asks each replica for status every 200 ms and promotes the most complete one if the leader is gone for two ticks.</p>
+  <ul>
+    <li>Kill the leader while 8 writers insert: every acknowledged insert was found afterwards (472 in one run).</li>
+    <li>Time from killing the leader to the first successful write through the router: 130 to 210 ms (6 runs, 3 replicas).</li>
+    <li>The replication tests ran 40 times in a row without a failure, after one real bug was fixed: with a quorum of one on three nodes, the third follower could be left behind once writes stopped. The coordinator now repairs that.</li>
+  </ul>
+  <div class="callout"><b>LIMITS, STATED PLAINLY</b><p>This is primary/backup with epoch fencing, not Raft. The router is a single process, so if it dies, no one reacts to the next failure until it restarts. A network partition can cause an unnecessary failover. Inserts are at-least-once across a failover. A group needs three replicas to keep writing after losing one.</p></div>
+
+  <h2>5. Against Qdrant: no speed claim</h2>
+  <p>I ran Qdrant with the same M and ef_construct and it reaches much higher recall at the same <code>ef</code> (0.988 against 0.913 at ef=40). I do not compare queries per second, because Qdrant was queried from a Python client and ShardSearch from a Rust one, and its latency numbers point at the Python client as the limit. Qdrant also indexed 1M vectors in 78 s across many threads, against my 669 s on one, and it has filtering, quantisation and a cluster protocol I do not. A fair speed test would use the same client for both.</p>
+
+  <h2>The rest</h2>
+  <p>There is a RAG demo (a lexical stand-in embedder, so it matches words and not meaning, and it says so), a Docker Compose cluster of 2 shards with 3 replicas each, and CI that runs the whole test suite. The 51 tests include real-process tests that kill nodes with SIGKILL.</p>
+  <div class="next"><a href="case-miniinfer.html">Next: miniinfer case study &rarr;</a><a href="https://github.com/marvan5111/shardsearch">Source on GitHub &rarr;</a></div>
+</div></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

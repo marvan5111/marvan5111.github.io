@@ -1,95 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="nojs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marvan Mahamood portfolio</title>
-<meta name="claude:search" content="Personal portfolio of a final-year computer science student who builds software systems and machine learning projects. Shows selected projects with measured results, experience, skills, achievements and contact links. Styled like a test report, with pass marks and metrics. Also known as a developer portfolio or software engineer and ML engineer resume site.">
+<title>CM Marvan Mahamood | Software and ML engineer</title>
+<meta name="description" content="Final-year computer science student building systems in Rust, Python and Java. Projects with measured results: a vector search engine, an LLM inference engine, payments, ML. Open to SDE and AI/ML roles from 2027.">
+<link rel="canonical" href="https://marvan5111.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CM Marvan Mahamood | Software and ML engineer">
+<meta property="og:description" content="Final-year computer science student building systems in Rust, Python and Java. Projects with measured results: a vector search engine, an LLM inference engine, payments, ML. Open to SDE and AI/ML roles from 2027.">
+<meta property="og:url" content="https://marvan5111.github.io/">
+<meta property="og:image" content="https://marvan5111.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Final-year computer science student building systems in Rust, Python and Java. Projects with measured results: a vector search engine, an LLM inference engine, payments, ML. Open to SDE and AI/ML roles from 2027. Developer portfolio of a final-year computer science student (software engineer and ML engineer), styled like a test report with measured results.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* Plan: a portfolio written like a test report. Cool paper, ink navy, one blue accent, green reserved for PASS marks.
-   Layout: left-aligned editorial column, monospace for measured results. */
-:root{
-  --bg:#F2F4F7; --surface:#FFFFFF; --ink:#0E1A2B; --muted:#55627A; --line:#D5DBE5;
-  --accent:#2447F5; --pass:#0E8F5B; --warn:#B45309;
-  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
-  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0B1220; --surface:#121B2E; --ink:#E8EDF7; --muted:#95A3BD; --line:#24314B;
-  --accent:#7C93FF; --pass:#3DD598; --warn:#F5A94B; color-scheme:dark;}}
-:root[data-theme="dark"]{
-  --bg:#0B1220; --surface:#121B2E; --ink:#E8EDF7; --muted:#95A3BD; --line:#24314B;
-  --accent:#7C93FF; --pass:#3DD598; --warn:#F5A94B; color-scheme:dark;}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body)}
-a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"CM Marvan Mahamood","url":"https://marvan5111.github.io/","email":"mailto:cmmarvanmahamood@gmail.com","jobTitle":"Software engineer and machine learning engineer (final-year B.Tech CSE)","alumniOf":"Karunya Institute","sameAs":["https://github.com/marvan5111","https://linkedin.com/in/marvan5111"]}</script>
 </head>
 <body>
-
-<style>
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;flex-wrap:wrap}
-.nav b{font:700 18px var(--display);letter-spacing:-.01em}
-.nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-.nav a{color:var(--muted);text-decoration:none;font:500 14px var(--mono)}
-.nav a:hover{color:var(--ink)}
-</style>
-<header class="wrap nav">
-  <b>CM Marvan Mahamood</b>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap nav">
+  <a class="brand" href="#">CM Marvan Mahamood</a>
   <nav aria-label="Sections"><ul>
-    <li><a href="#work">work</a></li><li><a href="#experience">experience</a></li><li><a href="#skills">skills</a></li><li><a href="#contact">contact</a></li>
+    <li><a href="#work">work</a></li><li class="hide-s"><a href="#experience">experience</a></li><li class="hide-s"><a href="#skills">skills</a></li><li><a href="#contact">contact</a></li>
+    <li><button type="button" class="theme" id="theme" aria-label="Switch colour theme">dark</button></li>
   </ul></nav>
-</header>
-
-<style>
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;padding:36px 0 56px}
-.hero h1{font:800 clamp(38px,6vw,68px)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 20px;text-wrap:balance}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero p{max-width:52ch;color:var(--muted);font-size:18px;margin:0 0 24px}
-.tag{font:500 13px var(--mono);color:var(--muted);margin-bottom:16px;display:block}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:11px 18px;border-radius:8px;font:600 15px var(--body);text-decoration:none;border:1px solid var(--ink);color:var(--ink)}
-.btn.primary{background:var(--ink);color:var(--bg)}
-.btn:hover{border-color:var(--accent)}
-.report{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font:400 13.5px/1.9 var(--mono);box-shadow:0 1px 0 var(--line)}
-.report header{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:10px;font-size:12.5px}
-.report button{font:500 12px var(--mono);background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:3px 9px;cursor:pointer}
-.report button:hover{color:var(--ink);border-color:var(--ink)}
-.row{display:flex;gap:10px;align-items:baseline}
-.row i{font-style:normal;color:var(--pass);font-weight:500;min-width:2.6em}
-.row i.w{color:var(--warn)}
-.row span{flex:1;min-width:0}
-.row small{color:var(--muted);font-size:12px;white-space:nowrap}
-.report footer{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px;color:var(--muted);font-size:12.5px}
-.report.play .row{animation:in .35s both}
-@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (max-width:820px){.hero{grid-template-columns:1fr}}
-</style>
-<main>
-<section class="wrap hero" aria-labelledby="top">
+</div></div>
+<main id="main">
+<section class="wrap hero" aria-labelledby="hero-h">
   <div>
     <span class="tag">final-year B.Tech CSE · Karunya Institute · graduating May 2027</span>
-    <h1 id="top">I build systems that <em>prove</em> they work.</h1>
+    <h1 id="hero-h">I build systems that <em>prove</em> they work.</h1>
     <p>Software engineering and machine learning, written in Python, Java, JavaScript and Rust. I test under concurrency, stress the models I train, and report the numbers that go down as well as the ones that go up.</p>
     <div class="btns">
       <a class="btn primary" href="#work">See the work</a>
+      <a class="btn" href="resume.pdf">Resume (PDF)</a>
       <a class="btn" href="https://github.com/marvan5111">GitHub</a>
       <a class="btn" href="https://linkedin.com/in/marvan5111">LinkedIn</a>
     </div>
   </div>
-  <div class="report" id="report" aria-label="Selected results from my projects">
+  <div class="report play" id="report" aria-label="Selected results from my projects">
     <header><span>run: marvan --selected-results</span><button type="button" id="replay">replay</button></header>
     <div class="row" style="animation-delay:.1s"><i>PASS</i><span>LLM engine in Rust matches Hugging Face logits to 1e-4</span><small>rust</small></div>
-    <div class="row" style="animation-delay:.3s"><i>PASS</i><span>12 simultaneous refunds, none over-refunded</span><small>ledger</small></div>
-    <div class="row" style="animation-delay:.5s"><i>PASS</i><span>28 automated tests, signed webhooks</span><small>java</small></div>
+    <div class="row" style="animation-delay:.3s"><i>PASS</i><span>vector search at parity with FAISS, no acknowledged write lost on leader kill</span><small>rust</small></div>
+    <div class="row" style="animation-delay:.5s"><i>PASS</i><span>12 simultaneous refunds, none over-refunded</span><small>ledger</small></div>
     <div class="row" style="animation-delay:.7s"><i>PASS</i><span>hidden tests catch memorised fixes</span><small>veribill</small></div>
     <div class="row" style="animation-delay:.9s"><i>PASS</i><span>2.2M records resolved, no all-pairs scan</span><small>faiss</small></div>
     <div class="row" style="animation-delay:1.1s"><i>PASS</i><span>GEMM kernel at 91% of cuBLAS</span><small>cuda</small></div>
@@ -98,40 +55,25 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 </section>
 
-<style>
-.sec{padding:48px 0;border-top:1px solid var(--line)}
-.sec h2{font:700 clamp(26px,3.5vw,36px)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 6px}
-.sec .lead{color:var(--muted);margin:0 0 28px;max-width:60ch}
-.filters{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
-.filters button{font:500 13px var(--mono);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.card[hidden]{display:none}
-.card h3{font:700 21px/1.2 var(--display);margin:0;letter-spacing:-.01em}
-.card .meta{font:400 12.5px var(--mono);color:var(--muted)}
-.card p{margin:0}
-.metric{display:flex;gap:10px;align-items:baseline;border-left:3px solid var(--accent);padding-left:12px}
-.metric b{font:700 28px/1 var(--display);letter-spacing:-.02em}
-.metric span{font-size:14px;color:var(--muted)}
-.card ul{margin:0;padding-left:18px;color:var(--ink);font-size:15px}
-.card li+li{margin-top:4px}
-.stack{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
-.stack span{font:400 12px var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--muted)}
-.links{display:flex;gap:16px;font:500 14px var(--mono)}
-.card.wide{grid-column:1/-1}
-@media (max-width:520px){.grid{grid-template-columns:1fr}}
-</style>
+<div class="wrap">
+  <div class="stats rv" aria-label="At a glance">
+    <div><b>8</b><span>projects</span></div>
+    <div><b>80</b><span>automated tests across the two Rust projects</span></div>
+    <div><b>2</b><span>from-scratch Rust engines</span></div>
+    <div><b>8.1/10</b><span>GPA, Genius Program</span></div>
+  </div>
+</div>
+
 <section class="wrap sec" id="work" aria-labelledby="work-h">
   <h2 id="work-h">Selected work</h2>
-  <p class="lead">Eight projects across software engineering, distributed systems, LLM inference, payments and machine learning. Each one has a number I can defend.</p>
+  <p class="lead">Eight projects across software engineering, distributed systems, LLM inference, payments and machine learning. Each one has a number I can defend. The two Rust projects have full case-study pages.</p>
   <div class="filters" role="group" aria-label="Filter projects">
     <button type="button" data-f="all" aria-pressed="true">all</button>
     <button type="button" data-f="software" aria-pressed="false">software</button>
     <button type="button" data-f="ml" aria-pressed="false">ml</button>
   </div>
   <div class="grid">
-    <article class="card wide" data-t="software ml">
+    <article class="card wide rv" data-t="software ml">
       <div class="meta">Rust · distributed systems · 2026</div>
       <h3>ShardSearch: a distributed vector search engine, built from scratch</h3>
       <div class="metric"><b>FAISS parity</b><span>on SIFT1M (1M vectors), 1.4x faster index build, 0.99 recall at 1.4 ms over gRPC</span></div>
@@ -143,10 +85,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         <li>Replication with epoch fencing and automatic leader failover (130 to 210 ms): killing the leader under 8 concurrent writers lost no acknowledged write. 51 tests, Docker Compose cluster, CI, RAG demo.</li>
       </ul>
       <div class="stack"><span>Rust</span><span>tokio</span><span>gRPC</span><span>HNSW</span><span>Docker</span><span>GitHub Actions</span></div>
-      <div class="links"><a href="https://github.com/marvan5111/shardsearch">github</a></div>
+      <div class="links"><a class="case" href="case-shardsearch.html">case study</a><a href="https://github.com/marvan5111/shardsearch">github</a></div>
     </article>
 
-    <article class="card wide" data-t="software ml">
+    <article class="card wide rv" data-t="software ml">
       <div class="meta">Rust · LLM inference · Dec 2026</div>
       <h3>miniinfer: an LLM inference engine, written from scratch in Rust</h3>
       <div class="metric"><b>1e-4</b><span>largest logit difference from Hugging Face transformers (SmolLM2-135M, float32 reference)</span></div>
@@ -158,10 +100,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         <li>Streaming chat API with a prefix cache that reuses earlier turns, request limits, and a web chat page. 29 tests, CI. Not yet compared with llama.cpp.</li>
       </ul>
       <div class="stack"><span>Rust</span><span>AVX2</span><span>axum</span><span>safetensors</span><span>Docker</span><span>GitHub Actions</span></div>
-      <div class="links"><a href="https://github.com/marvan5111/miniinfer">github</a></div>
+      <div class="links"><a class="case" href="case-miniinfer.html">case study</a><a href="https://github.com/marvan5111/miniinfer">github</a></div>
     </article>
 
-    <article class="card wide" data-t="software ml">
+    <article class="card wide rv" data-t="software ml">
       <div class="meta">Stripe x The Product Folks Hackathon · Dec 2026</div>
       <h3>VeriBill: AI code fixes you pay for only when proven</h3>
       <div class="metric"><b>$50 / $1</b><span>per verified fix / per failed attempt</span></div>
@@ -175,7 +117,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       <div class="links"><a href="https://veribillstripe.onrender.com">live demo</a><a href="https://github.com/marvan5111/VeribillStripe">github</a></div>
     </article>
 
-    <article class="card" data-t="software">
+    <article class="card rv" data-t="software">
       <div class="meta">Java 17 · side project</div>
       <h3>Mini Payments Ledger</h3>
       <div class="metric"><b>28 tests</b><span>12 concurrent refunds, none over the limit</span></div>
@@ -188,7 +130,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       <div class="links"><a href="https://github.com/marvan5111/mini-payments-ledger">github</a></div>
     </article>
 
-    <article class="card" data-t="ml">
+    <article class="card rv" data-t="ml">
       <div class="meta">Dec 2026 · simulation and LLM evaluation</div>
       <h3>Brake and tyre fault detection in SUMO</h3>
       <div class="metric"><b>99.3% → 74%</b><span>accuracy, clean vs 9 stress conditions</span></div>
@@ -201,7 +143,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       <div class="links"><a href="https://github.com/marvan5111/smartcar-sumo">github</a></div>
     </article>
 
-    <article class="card" data-t="ml software">
+    <article class="card rv" data-t="ml software">
       <div class="meta">Fraud detection · explainable</div>
       <h3>MuleNet</h3>
       <div class="metric"><b>100% / 92%</b><span>precision / recall, 0 of 15 decoys flagged</span></div>
@@ -213,7 +155,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       <div class="stack"><span>Python</span><span>FastAPI</span><span>NetworkX</span><span>scikit-learn</span><span>Streamlit</span></div>
     </article>
 
-    <article class="card" data-t="ml">
+    <article class="card rv" data-t="ml">
       <div class="meta">Amazon ML Challenge finalist</div>
       <h3>Large-scale entity resolution engine</h3>
       <div class="metric"><b>2.2M</b><span>records, about 1 GB</span></div>
@@ -224,7 +166,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       <div class="stack"><span>Python</span><span>FAISS</span><span>LightGBM</span></div>
     </article>
 
-    <article class="card" data-t="ml software">
+    <article class="card rv" data-t="ml software">
       <div class="meta">GPU performance</div>
       <h3>CUDA GEMM optimization</h3>
       <div class="metric"><b>91%</b><span>of cuBLAS performance</span></div>
@@ -236,87 +178,57 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 </section>
 
-<style>
-.tl{display:grid;gap:0}
-.job{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px dashed var(--line)}
-.job:first-child{border-top:0}
-.job time{font:400 13px var(--mono);color:var(--muted);padding-top:3px}
-.job h3{font:700 18px var(--display);margin:0}
-.job h3 span{font:400 15px var(--body);color:var(--muted)}
-.job p{margin:4px 0 0}
-@media (max-width:620px){.job{grid-template-columns:1fr;gap:4px}}
-</style>
 <section class="wrap sec" id="experience" aria-labelledby="exp-h">
   <h2 id="exp-h">Experience</h2>
   <p class="lead">Product work alongside the coursework.</p>
-  <div class="tl">
+  <div class="tl rv">
     <div class="job"><time>2026 - present</time><div><h3>Founder and lead developer <span>· Trip Snap</span></h3><p>AI-powered travel app. I own product vision, roadmap and deployment, and built the full stack with React and Node.js/Express.</p></div></div>
     <div class="job"><time>2025 - present</time><div><h3>Developer <span>· Wanderouz</span></h3><p>AI-powered travel platform. Built the React client and the Node.js/Express server with personalized travel recommendations.</p></div></div>
     <div class="job"><time>Jan - May 2025</time><div><h3>Full stack development intern <span>· UPSKILL</span></h3><p>Built frontend and backend modules in JavaScript and Python in an agile team using Git. Designed database schemas and optimized SQL queries.</p></div></div>
   </div>
 </section>
 
-<style>
-.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
-.skills h3{font:500 13px var(--mono);color:var(--muted);margin:0 0 6px;text-transform:lowercase}
-.skills p{margin:0}
-.ach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
-.ach div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
-.ach b{display:block;font:700 17px/1.25 var(--display);margin-bottom:4px}
-.ach span{color:var(--muted);font-size:14px}
-@media (max-width:760px){.skills,.ach{grid-template-columns:1fr}}
-</style>
 <section class="wrap sec" id="skills" aria-labelledby="sk-h">
   <h2 id="sk-h">Skills and recognition</h2>
   <p class="lead">GPA 8.1/10 in the merit-based Genius Program.</p>
-  <div class="skills">
+  <div class="skills rv">
     <div><h3>languages</h3><p>Python, Java, JavaScript, Rust, C, SQL, CUDA C/C++</p></div>
     <div><h3>software and tools</h3><p>FastAPI, Node.js/Express, React, PostgreSQL, Stripe API, Docker, Linux, Git/GitHub, Azure, IBM Cloud</p></div>
     <div><h3>ml and ai</h3><p>PyTorch, scikit-learn, LightGBM, FAISS, Hugging Face Transformers, Ollama, Gemini API, LLM prompting and evaluation</p></div>
     <div><h3>practices</h3><p>Unit and concurrency testing, profiling and benchmarking, sandboxed execution, ablation and stress testing</p></div>
   </div>
-  <div class="ach">
+  <div class="ach rv">
     <div><b>Winner</b><span>IBM Watsonx Hackathon (IISc + IBM)</span></div>
     <div><b>Finalist</b><span>Amazon ML Challenge, ElevenLabs Challenge</span></div>
     <div><b>Certified</b><span>Microsoft Azure; IBM DevOps and Software Engineering; Cisco Networking Academy (Python, IoT, AI, CCNA)</span></div>
   </div>
 </section>
 
-<style>
-.contact{background:var(--ink);color:var(--bg);border-radius:16px;padding:36px;margin:24px 0 56px}
-.contact h2{font:800 clamp(28px,4vw,42px)/1.05 var(--display);letter-spacing:-.025em;margin:0 0 10px}
-.contact p{margin:0 0 20px;opacity:.8;max-width:50ch}
-.contact .rows{display:grid;gap:6px;font:400 15px var(--mono)}
-.contact a{color:var(--bg)}
-footer.end{padding:0 0 40px;color:var(--muted);font:400 13px var(--mono)}
-</style>
 <section class="wrap" id="contact" aria-labelledby="ct-h">
   <div class="contact">
-    <h2 id="ct-h">Looking for SDE and AI/ML roles.</h2>
-    <p>Open to software engineering and machine learning roles from 2027. The fastest way to reach me is email.</p>
-    <div class="rows">
-      <span>cmmarvanmahamood@gmail.com</span>
-      <span>+91 8590069435 · Kannur, Kerala, India</span>
-      <span><a href="https://github.com/marvan5111">github.com/marvan5111</a> · <a href="https://linkedin.com/in/marvan5111">linkedin.com/in/marvan5111</a></span>
+    <div>
+      <h2 id="ct-h">Looking for SDE and AI/ML roles.</h2>
+      <p>Open to software engineering and machine learning roles from 2027. Send a message here, or email me directly.</p>
+      <div class="rows">
+        <span>cmmarvanmahamood@gmail.com</span>
+        <span>+91 8590069435 · Kannur, Kerala, India</span>
+        <span><a href="https://github.com/marvan5111">github.com/marvan5111</a></span>
+        <span><a href="https://linkedin.com/in/marvan5111">linkedin.com/in/marvan5111</a></span>
+        <span><a href="resume.pdf">resume.pdf</a></span>
+      </div>
     </div>
+    <form id="contact-form" novalidate>
+      <label>name<input name="name" type="text" autocomplete="name" placeholder="Your name" required></label>
+      <label>email<input name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+      <label>message<textarea name="message" placeholder="Role, team, or a question" required></textarea></label>
+      <div class="hp" aria-hidden="true"><label>website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" class="send">Send message</button>
+      <div class="status" id="form-status" role="status" aria-live="polite"></div>
+    </form>
   </div>
   <footer class="end">Results are as reported in each project's repository. Simulated datasets are labelled as simulated.</footer>
 </section>
 </main>
-
-<script>
-(function(){
-  var btns=document.querySelectorAll('.filters button'),cards=document.querySelectorAll('.card');
-  btns.forEach(function(b){b.addEventListener('click',function(){
-    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    var f=b.getAttribute('data-f');
-    cards.forEach(function(c){c.hidden=!(f==='all'||c.getAttribute('data-t').split(' ').indexOf(f)>-1)});
-  })});
-  var r=document.getElementById('report');
-  document.getElementById('replay').addEventListener('click',function(){
-    r.classList.remove('play');void r.offsetWidth;r.classList.add('play');
-  });
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>

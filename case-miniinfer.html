@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>miniinfer case study | CM Marvan Mahamood</title>
+<meta name="description" content="How I built an LLM inference engine in Rust from scratch: correctness against Hugging Face, a thread-pool bottleneck found by profiling, int8 AVX2 kernels and an OpenAI-compatible server.">
+<link rel="canonical" href="https://marvan5111.github.io/case-miniinfer.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="miniinfer case study | CM Marvan Mahamood">
+<meta property="og:description" content="How I built an LLM inference engine in Rust from scratch: correctness against Hugging Face, a thread-pool bottleneck found by profiling, int8 AVX2 kernels and an OpenAI-compatible server.">
+<meta property="og:url" content="https://marvan5111.github.io/case-miniinfer.html">
+<meta property="og:image" content="https://marvan5111.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="How I built an LLM inference engine in Rust from scratch: correctness against Hugging Face, a thread-pool bottleneck found by profiling, int8 AVX2 kernels and an OpenAI-compatible server.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap nav">
+  <a class="brand" href="index.html">CM Marvan Mahamood</a>
+  <nav aria-label="Sections"><ul>
+    <li><a href="index.html#work">work</a></li><li class="hide-s"><a href="index.html#experience">experience</a></li><li class="hide-s"><a href="index.html#skills">skills</a></li><li><a href="index.html#contact">contact</a></li>
+    <li><button type="button" class="theme" id="theme" aria-label="Switch colour theme">dark</button></li>
+  </ul></nav>
+</div></div>
+<main id="main">
+<section class="wrap case-head">
+  <a class="crumb" href="index.html#work">&larr; all projects</a>
+  <h1>miniinfer: an LLM inference engine, written from scratch in Rust</h1>
+  <p>It loads real Hugging Face models and generates text with no PyTorch and no inference library. This page covers how I checked that it is correct, what the profiler found, and what is still not measured.</p>
+  <div class="btns"><a class="btn primary" href="https://github.com/marvan5111/miniinfer">Source on GitHub</a><a class="btn" href="index.html#contact">Get in touch</a></div>
+  <div class="facts">
+    <div><b>0.00009</b><span>max logit difference vs Hugging Face</span></div>
+    <div><b>111</b><span>tokens/s on a laptop, 135M model, custom pool</span></div>
+    <div><b>1.3-1.5x</b><span>int8 AVX2 over bf16, end to end</span></div>
+    <div><b>29</b><span>automated tests</span></div>
+  </div>
+</section>
+
+<section class="wrap sec"><div class="prose">
+  <h2>What it does</h2>
+  <p>miniinfer runs Llama-style models (tested on SmolLM2; Qwen2 and Llama layouts are supported). It memory-maps the safetensors weights, parses <code>config.json</code>, and implements the forward pass itself: RMSNorm, rotary embeddings, grouped-query attention, SwiGLU and a KV cache, with greedy, temperature and top-p sampling. A server exposes <code>/v1/chat/completions</code> in the OpenAI format, with streaming.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 760 170" role="img" aria-label="Pipeline: request to chat template to tokenizer to forward pass to sampler, with prefix cache and weights">
+      <rect class="box" x="10" y="50" width="110" height="52" rx="8"/><text x="65" y="80" text-anchor="middle" font-size="13">HTTP request</text>
+      <rect class="box" x="150" y="50" width="110" height="52" rx="8"/><text x="205" y="73" text-anchor="middle" font-size="13">chat template</text><text class="mut" x="205" y="90" text-anchor="middle" font-size="11">ChatML / Llama 3</text>
+      <rect class="box" x="290" y="50" width="100" height="52" rx="8"/><text x="340" y="80" text-anchor="middle" font-size="13">tokenizer</text>
+      <rect class="hl" x="420" y="30" width="150" height="92" rx="8"/><text x="495" y="58" text-anchor="middle" font-size="13">forward pass</text><text class="mut" x="495" y="78" text-anchor="middle" font-size="11">attention, SwiGLU,</text><text class="mut" x="495" y="94" text-anchor="middle" font-size="11">int8 AVX2 / bf16</text>
+      <rect class="box" x="600" y="50" width="100" height="52" rx="8"/><text x="650" y="73" text-anchor="middle" font-size="13">sampler</text><text class="mut" x="650" y="90" text-anchor="middle" font-size="11">stream tokens</text>
+      <path class="ln" d="M120 76H150M260 76H290M390 76H420M570 76H600"/>
+      <rect class="box" x="420" y="130" width="150" height="32" rx="8"/><text x="495" y="151" text-anchor="middle" font-size="12">weights (mmap)</text>
+      <path class="ln" d="M495 130V122"/>
+      <rect class="box" x="290" y="130" width="100" height="32" rx="8"/><text x="340" y="151" text-anchor="middle" font-size="12">prefix cache</text>
+      <path class="ln" d="M390 146H420" stroke-dasharray="4 3"/>
+    </svg>
+    <figcaption>Request path. The prefix cache keeps one KV cache plus the token ids it holds, and reuses the shared start of the next prompt.</figcaption>
+  </figure>
+
+  <h2>1. Is it correct?</h2>
+  <p>Fast and wrong is worthless, so correctness came first. I dumped the engine's logits for a prompt and compared them with Hugging Face <code>transformers</code> on the same weights.</p>
+  <table class="tbl"><thead><tr><th>Check</th><th>Setup</th><th>Result</th></tr></thead><tbody>
+    <tr><td>Logits vs Hugging Face</td><td>SmolLM2-135M, "The capital of France is", 5 positions</td><td>max diff 0.00009, cosine 1.000000, top-1 5/5, top-5 5/5</td></tr>
+    <tr><td>Tokenizer</td><td>same prompt</td><td>ids identical</td></tr>
+    <tr><td>Chat template</td><td>4-message conversation, SmolLM2-135M-Instruct</td><td>49 of 49 token ids identical to <code>apply_chat_template</code></td></tr>
+  </tbody></table>
+  <p>I also broke the code on purpose to check that the tests can fail. Flipping the sign in rotary embeddings, using wrong attention, and three different prefix-cache bugs each made at least one test fail.</p>
+
+  <h2>2. More threads made it slower</h2>
+  <p>The first version, using the rayon library, decoded at about 3 tokens per second. Adding threads made it worse. Profiling showed why: each token needs hundreds of small matrix-vector products, and waking sleeping threads for each one cost more than the work itself.</p>
+  <p>I wrote a thread pool that spins briefly before sleeping and hands out work in chunks from an atomic counter. On the same laptop (12 logical CPUs, SmolLM2-135M, bf16 weights):</p>
+  <figure class="fig">
+    <svg viewBox="0 0 600 220" role="img" aria-label="Tokens per second by thread count for the custom pool: 32.3, 66.7, 108.6, 111.3, 110.8, 61.7">
+      <text class="mut" x="20" y="16" font-size="12">tokens per second, custom pool, by thread count</text>
+<rect class="bar" x="28" y="140" width="77" height="40" rx="3"/>
+<text x="67" y="134" text-anchor="middle" font-size="12">32.3</text>
+<text class="mut" x="67" y="200" text-anchor="middle" font-size="12">1</text>
+<rect class="bar" x="121" y="97" width="77" height="83" rx="3"/>
+<text x="160" y="91" text-anchor="middle" font-size="12">66.7</text>
+<text class="mut" x="160" y="200" text-anchor="middle" font-size="12">2</text>
+<rect class="bar" x="215" y="44" width="77" height="136" rx="3"/>
+<text x="254" y="38" text-anchor="middle" font-size="12">108.6</text>
+<text class="mut" x="254" y="200" text-anchor="middle" font-size="12">4</text>
+<rect class="bar" x="308" y="41" width="77" height="139" rx="3"/>
+<text x="347" y="35" text-anchor="middle" font-size="12">111.3</text>
+<text class="mut" x="347" y="200" text-anchor="middle" font-size="12">6</text>
+<rect class="bar" x="401" y="42" width="77" height="138" rx="3"/>
+<text x="440" y="36" text-anchor="middle" font-size="12">110.8</text>
+<text class="mut" x="440" y="200" text-anchor="middle" font-size="12">8</text>
+<rect class="bar" x="495" y="103" width="77" height="77" rx="3"/>
+<text x="534" y="97" text-anchor="middle" font-size="12">61.7</text>
+<text class="mut" x="534" y="200" text-anchor="middle" font-size="12">12</text>
+    </svg>
+    <figcaption>Custom spinning pool, bf16. For comparison, the rayon version peaked at 22.7 tokens/s with 2 threads and fell to 3.7 at 12 threads.</figcaption>
+  </figure>
+  <p>Past about 8 threads, speed drops sharply at 12. I did not isolate the cause; the likely suspects are memory bandwidth and the 12 logical CPUs being shared with other work.</p>
+
+  <h2>3. Int8 with a hand-written AVX2 kernel</h2>
+  <p>Decoding one token reads every weight once, so it is limited by memory bandwidth. Storing weights as int8 (groups of 32) halves the bytes read versus bf16. The kernel picks AVX2 at run time. Three paired runs, 6 threads, same laptop:</p>
+  <figure class="fig">
+    <svg viewBox="0 0 600 220" role="img" aria-label="Paired runs: bf16 99.4, 100.1, 100.5 tokens/s versus int8 147.2, 142.2, 130.1">
+      <text class="mut" x="20" y="16" font-size="12">tokens per second, three paired runs (bf16 grey, int8 blue)</text>
+<rect class="bar2" x="40" y="87" width="70" height="93" rx="3"/><text x="75" y="81" text-anchor="middle" font-size="12">99.4</text><rect class="bar" x="116" y="42" width="70" height="138" rx="3"/><text x="151" y="36" text-anchor="middle" font-size="12">147.2</text><text class="mut" x="113" y="200" text-anchor="middle" font-size="12">run 1</text><rect class="bar2" x="220" y="86" width="70" height="94" rx="3"/><text x="255" y="80" text-anchor="middle" font-size="12">100.1</text><rect class="bar" x="296" y="47" width="70" height="133" rx="3"/><text x="331" y="41" text-anchor="middle" font-size="12">142.2</text><text class="mut" x="293" y="200" text-anchor="middle" font-size="12">run 2</text><rect class="bar2" x="400" y="86" width="70" height="94" rx="3"/><text x="435" y="80" text-anchor="middle" font-size="12">100.5</text><rect class="bar" x="476" y="58" width="70" height="122" rx="3"/><text x="511" y="52" text-anchor="middle" font-size="12">130.1</text><text class="mut" x="473" y="200" text-anchor="middle" font-size="12">run 3</text>
+    </svg>
+    <figcaption>bf16 about 100 tokens/s; int8 130 to 147. That is a spread of 1.3 to 1.5 times, so I quote the range and not one number.</figcaption>
+  </figure>
+  <p>A profile of one decode step (int8, 6 threads) showed 7.9 ms per token with matrix-vector products taking about 91% of it. From that I infer, but did not separately measure, that the run is near the machine's memory bandwidth (roughly 28 GB/s) plus a small synchronisation cost per product.</p>
+
+  <h2>4. A server that behaves like a service</h2>
+  <ul>
+    <li>OpenAI-compatible <code>/v1/chat/completions</code>, with streaming over server-sent events and token usage in the final chunk.</li>
+    <li>A prefix cache: follow-up turns in a chat reuse the already-computed start of the conversation, and the response reports <code>cached_tokens</code>. A test checks that the cache never changes the answer.</li>
+    <li>One request generates at a time. Beyond a set number waiting, the server answers 503 with <code>Retry-After</code>. A cap on reply length protects it from abuse. A small dark chat page is served at <code>/</code>.</li>
+  </ul>
+
+  <div class="callout"><b>NOT MEASURED YET</b><p>I have not compared speed with llama.cpp, so I make no claim about how it ranks. The numbers above come from one laptop running Linux inside Docker on Windows (WSL2), with a 135M-parameter model, 60 generated tokens per run. Larger models are not benchmarked. The server does not support <code>stop</code> strings, multiple choices, tools or images.</p></div>
+
+  <h2>What I would do next</h2>
+  <ul>
+    <li>Run the same prompts through llama.cpp on a desktop CPU and report the ratio, whichever way it goes.</li>
+    <li>Fuse the query/key/value and gate/up products (about 10% of the work by my estimate), then add 4-bit weights.</li>
+    <li>Test on Qwen2.5-0.5B and Llama-3.2-1B, and add an ARM NEON kernel.</li>
+  </ul>
+  <div class="next"><a href="case-shardsearch.html">Next: ShardSearch case study &rarr;</a><a href="https://github.com/marvan5111/miniinfer">Source on GitHub &rarr;</a></div>
+</div></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
