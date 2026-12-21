@@ -22,18 +22,21 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
 <div class="top"><div class="wrap nav">
-  <a class="brand" href="#">CM Marvan Mahamood</a>
+  <a class="brand" href="#"><i>CM</i>Marvan Mahamood</a>
   <nav aria-label="Sections"><ul>
     <li><a href="#work">work</a></li><li class="hide-s"><a href="#experience">experience</a></li><li class="hide-s"><a href="#skills">skills</a></li><li><a href="#contact">contact</a></li>
     <li><button type="button" class="theme" id="theme" aria-label="Switch colour theme">dark</button></li>
   </ul></nav>
 </div></div>
 <main id="main">
+<div class="backdrop" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><canvas id="field"></canvas></div>
 <section class="wrap hero" aria-labelledby="hero-h">
   <div>
     <span class="tag">final-year B.Tech CSE · Karunya Institute · graduating May 2027</span>
     <h1 id="hero-h">I build systems that <em>prove</em> they work.</h1>
+    <div class="now" aria-live="off"><b>now building:</b> <span><span id="typed">an LLM inference engine in Rust</span><span class="caret" aria-hidden="true"></span></span></div>
     <p>Software engineering and machine learning, written in Python, Java, JavaScript and Rust. I test under concurrency, stress the models I train, and report the numbers that go down as well as the ones that go up.</p>
     <div class="btns">
       <a class="btn primary" href="#work">See the work</a>
@@ -57,12 +60,14 @@
 
 <div class="wrap">
   <div class="stats rv" aria-label="At a glance">
-    <div><b>8</b><span>projects</span></div>
-    <div><b>80</b><span>automated tests across the two Rust projects</span></div>
-    <div><b>2</b><span>from-scratch Rust engines</span></div>
-    <div><b>8.1/10</b><span>GPA, Genius Program</span></div>
+    <div><b data-count="8">8</b><span>projects</span></div>
+    <div><b data-count="80">80</b><span>automated tests across the two Rust projects</span></div>
+    <div><b data-count="2">2</b><span>from-scratch Rust engines</span></div>
+    <div><b data-count="8.1" data-suffix="/10">8.1/10</b><span>GPA, Genius Program</span></div>
   </div>
 </div>
+
+<div class="marq" aria-hidden="true"><div><span>Rust</span><span>Python</span><span>Java</span><span>JavaScript</span><span>C</span><span>SQL</span><span>CUDA</span><span>FastAPI</span><span>Node.js</span><span>React</span><span>Docker</span><span>gRPC</span><span>FAISS</span><span>PyTorch</span><span>Hugging Face</span><span>Stripe</span><span>Azure</span><span>IBM Cloud</span><span>Linux</span><span>Git</span><span>Rust</span><span>Python</span><span>Java</span><span>JavaScript</span><span>C</span><span>SQL</span><span>CUDA</span><span>FastAPI</span><span>Node.js</span><span>React</span><span>Docker</span><span>gRPC</span><span>FAISS</span><span>PyTorch</span><span>Hugging Face</span><span>Stripe</span><span>Azure</span><span>IBM Cloud</span><span>Linux</span><span>Git</span></div></div>
 
 <section class="wrap sec" id="work" aria-labelledby="work-h">
   <h2 id="work-h">Selected work</h2>
@@ -85,7 +90,7 @@
         <li>Replication with epoch fencing and automatic leader failover (130 to 210 ms): killing the leader under 8 concurrent writers lost no acknowledged write. 51 tests, Docker Compose cluster, CI, RAG demo.</li>
       </ul>
       <div class="stack"><span>Rust</span><span>tokio</span><span>gRPC</span><span>HNSW</span><span>Docker</span><span>GitHub Actions</span></div>
-      <div class="links"><a class="case" href="case-shardsearch.html">case study</a><a href="https://github.com/marvan5111/shardsearch">github</a></div>
+      <div class="links"><a class="case" href="case-shardsearch.html">case study</a><a href="https://github.com/marvan5111/shardsearch">github</a><span class="live" data-repo="marvan5111/shardsearch"></span></div>
     </article>
 
     <article class="card wide rv" data-t="software ml">
@@ -100,7 +105,7 @@
         <li>Streaming chat API with a prefix cache that reuses earlier turns, request limits, and a web chat page. 29 tests, CI. Not yet compared with llama.cpp.</li>
       </ul>
       <div class="stack"><span>Rust</span><span>AVX2</span><span>axum</span><span>safetensors</span><span>Docker</span><span>GitHub Actions</span></div>
-      <div class="links"><a class="case" href="case-miniinfer.html">case study</a><a href="https://github.com/marvan5111/miniinfer">github</a></div>
+      <div class="links"><a class="case" href="case-miniinfer.html">case study</a><a href="https://github.com/marvan5111/miniinfer">github</a><span class="live" data-repo="marvan5111/miniinfer"></span></div>
     </article>
 
     <article class="card wide rv" data-t="software ml">
@@ -114,7 +119,7 @@
         <li>Deployed live on Render.</li>
       </ul>
       <div class="stack"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>Gemini API</span><span>Stripe Billing</span><span>Render</span></div>
-      <div class="links"><a href="https://veribillstripe.onrender.com">live demo</a><a href="https://github.com/marvan5111/VeribillStripe">github</a></div>
+      <div class="links"><a href="https://veribillstripe.onrender.com">live demo</a><a href="https://github.com/marvan5111/VeribillStripe">github</a><span class="live" data-repo="marvan5111/VeribillStripe"></span></div>
     </article>
 
     <article class="card rv" data-t="software">
@@ -127,7 +132,7 @@
         <li>HMAC-SHA256 signed webhooks with replay protection and exponential-backoff retries.</li>
       </ul>
       <div class="stack"><span>Java 17</span><span>Javalin</span><span>JUnit 5</span><span>Maven</span></div>
-      <div class="links"><a href="https://github.com/marvan5111/mini-payments-ledger">github</a></div>
+      <div class="links"><a href="https://github.com/marvan5111/mini-payments-ledger">github</a><span class="live" data-repo="marvan5111/mini-payments-ledger"></span></div>
     </article>
 
     <article class="card rv" data-t="ml">
@@ -140,7 +145,7 @@
         <li>A prompt change raised correctly reasoned LLM maintenance reports from 40-52% to 100% across 400 reports.</li>
       </ul>
       <div class="stack"><span>Python</span><span>SUMO/TraCI</span><span>scikit-learn</span><span>Ollama</span></div>
-      <div class="links"><a href="https://github.com/marvan5111/smartcar-sumo">github</a></div>
+      <div class="links"><a href="https://github.com/marvan5111/smartcar-sumo">github</a><span class="live" data-repo="marvan5111/smartcar-sumo"></span></div>
     </article>
 
     <article class="card rv" data-t="ml software">
