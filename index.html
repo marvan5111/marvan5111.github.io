@@ -17,12 +17,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"CM Marvan Mahamood","url":"https://marvan5111.github.io/","email":"mailto:cmmarvanmahamood@gmail.com","jobTitle":"Software engineer and machine learning engineer (final-year B.Tech CSE)","alumniOf":"Karunya Institute","sameAs":["https://github.com/marvan5111","https://linkedin.com/in/marvan5111"]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="progress" aria-hidden="true"></div>
+<div class="gridbg" aria-hidden="true"></div>
 <div class="top"><div class="wrap nav">
   <a class="brand" href="#"><i>CM</i>Marvan Mahamood</a>
   <nav aria-label="Sections"><ul>
@@ -52,15 +53,14 @@
     <div class="row" style="animation-delay:.5s"><i>PASS</i><span>12 simultaneous refunds, none over-refunded</span><small>ledger</small></div>
     <div class="row" style="animation-delay:.7s"><i>PASS</i><span>hidden tests catch memorised fixes</span><small>veribill</small></div>
     <div class="row" style="animation-delay:.9s"><i>PASS</i><span>2.2M records resolved, no all-pairs scan</span><small>faiss</small></div>
-    <div class="row" style="animation-delay:1.1s"><i>PASS</i><span>GEMM kernel at 91% of cuBLAS</span><small>cuda</small></div>
-    <div class="row" style="animation-delay:1.3s"><i class="w">WARN</i><span>classifier 99.3% drops to 74% under stress</span><small>sumo</small></div>
-    <footer>6 passed, 1 warning reported on purpose</footer>
+        <div class="row" style="animation-delay:1.3s"><i class="w">WARN</i><span>classifier 99.3% drops to 74% under stress</span><small>sumo</small></div>
+    <footer>5 passed, 1 warning reported on purpose</footer>
   </div>
 </section>
 
 <div class="wrap">
   <div class="stats rv" aria-label="At a glance">
-    <div><b data-count="8">8</b><span>projects</span></div>
+    <div><b data-count="9">9</b><span>projects</span></div>
     <div><b data-count="80">80</b><span>automated tests across the two Rust projects</span></div>
     <div><b data-count="2">2</b><span>from-scratch Rust engines</span></div>
     <div><b data-count="8.1" data-suffix="/10">8.1/10</b><span>GPA, Genius Program</span></div>
@@ -71,7 +71,7 @@
 
 <section class="wrap sec" id="work" aria-labelledby="work-h">
   <h2 id="work-h">Selected work</h2>
-  <p class="lead">Eight projects across software engineering, distributed systems, LLM inference, payments and machine learning. Each one has a number I can defend. The two Rust projects have full case-study pages.</p>
+  <p class="lead">Nine projects across software engineering, distributed systems, LLM inference, retrieval evaluation, payments and machine learning. Where a number is shown, I can show how it was measured. The two Rust projects have full case-study pages.</p>
   <div class="filters" role="group" aria-label="Filter projects">
     <button type="button" data-f="all" aria-pressed="true">all</button>
     <button type="button" data-f="software" aria-pressed="false">software</button>
@@ -122,6 +122,19 @@
       <div class="links"><a href="https://veribillstripe.onrender.com">live demo</a><a href="https://github.com/marvan5111/VeribillStripe">github</a><span class="live" data-repo="marvan5111/VeribillStripe"></span></div>
     </article>
 
+    <article class="card rv" data-t="ml software">
+      <div class="meta">Python · RAG evaluation · Dec 2026</div>
+      <h3>rag-eval: retrieval evaluation with a CI regression gate</h3>
+      <div class="metric"><b>0.72 to 0.84</b><span>hit@5 at 300-char chunks: BM25 against two embedding models, 50 questions</span></div>
+      <ul>
+        <li>50 hand-written questions over 11 pages of the FastAPI docs; a test checks every answer span exists exactly once in its page.</li>
+        <li>Compares BM25, all-MiniLM-L6-v2 and bge-small at two chunk sizes. Both neural models beat keyword search at 300 characters; the two models are too close to call on 50 questions.</li>
+        <li>GitHub Actions fails the build if hit@1, hit@5 or MRR drops by more than 0.03. I checked it by breaking the tokenizer on purpose.</li>
+      </ul>
+      <div class="stack"><span>Python</span><span>fastembed</span><span>BM25</span><span>GitHub Actions</span></div>
+      <div class="links"><a href="https://github.com/marvan5111/rag-eval">github</a><span class="live" data-repo="marvan5111/rag-eval"></span></div>
+    </article>
+
     <article class="card rv" data-t="software">
       <div class="meta">Java 17 · side project</div>
       <h3>Mini Payments Ledger</h3>
@@ -166,7 +179,7 @@
       <div class="metric"><b>2.2M</b><span>records, about 1 GB</span></div>
       <ul>
         <li>FAISS similarity search with candidate generation and blocking, avoiding all-pairs comparison.</li>
-        <li>Tuned for precision, recall and F0.5.</li>
+        <li>Evaluated on precision and recall.</li>
       </ul>
       <div class="stack"><span>Python</span><span>FAISS</span><span>LightGBM</span></div>
     </article>
@@ -174,7 +187,7 @@
     <article class="card rv" data-t="ml software">
       <div class="meta">GPU performance</div>
       <h3>CUDA GEMM optimization</h3>
-      <div class="metric"><b>91%</b><span>of cuBLAS performance</span></div>
+      <div class="metric"><b>CUDA</b><span>hand-written GEMM kernel</span></div>
       <ul>
         <li>Optimized a matrix-multiplication kernel written in CUDA C/C++.</li>
       </ul>
@@ -234,6 +247,6 @@
   <footer class="end">Results are as reported in each project's repository. Simulated datasets are labelled as simulated.</footer>
 </section>
 </main>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
