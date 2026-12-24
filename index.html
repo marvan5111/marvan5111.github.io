@@ -71,7 +71,7 @@
 
 <section class="wrap sec" id="work" aria-labelledby="work-h">
   <h2 id="work-h">Selected work</h2>
-  <p class="lead">Ten projects across software engineering, distributed systems, LLM inference, LLM security, retrieval evaluation, payments and machine learning. Where a number is shown, I can show how it was measured. The two Rust projects have full case-study pages.</p>
+  <p class="lead">Twelve projects across software engineering, distributed systems, LLM inference, LLM security, retrieval evaluation, payments, backend orchestration, browser camera capture and machine learning. Where a number is shown, I can show how it was measured. The two Rust projects have full case-study pages.</p>
   <div class="filters" role="group" aria-label="Filter projects">
     <button type="button" data-f="all" aria-pressed="true">all</button>
     <button type="button" data-f="software" aria-pressed="false">software</button>
@@ -120,6 +120,35 @@
       </ul>
       <div class="stack"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>Gemini API</span><span>Stripe Billing</span><span>Render</span></div>
       <div class="links"><a href="https://veribillstripe.onrender.com">live demo</a><a href="https://github.com/marvan5111/VeribillStripe">github</a><span class="live" data-repo="marvan5111/VeribillStripe"></span></div>
+    </article>
+
+    <article class="card wide rv" data-t="software">
+      <div class="meta">TypeScript · React · browser camera · Dec 2026</div>
+      <h3>idcapture: ID and selfie capture for mobile browsers</h3>
+      <div class="metric"><b>7 KB</b><span>library size; one quality check takes about 8 ms, about 51 ms with Chrome's CPU slowed 6x</span></div>
+      <p>A TypeScript library and React component that opens the camera, checks each live frame for darkness, framing, blur and glare, tells the user what to fix, and takes the photo automatically.</p>
+      <ul>
+        <li>Handles the camera failing in the ways it does on phones: https required, permission refused, no camera, camera busy, in-app browsers, and phones that reject the requested resolution (retries without constraints).</li>
+        <li>A "Take photo" fallback appears if auto-capture never fires, so a user is never stuck. Photos are scaled to at most 1920 px before upload.</li>
+        <li>31 unit tests and 26 headless-Chrome tests that use a fake camera playing each scene. Checked by breaking the code five ways.</li>
+        <li>Scenes are synthetic and thresholds are not tuned on real phones or real IDs. Mild blur is not caught. No face detection, liveness or document reading. Chrome only.</li>
+      </ul>
+      <div class="stack"><span>TypeScript</span><span>React</span><span>getUserMedia</span><span>vitest</span><span>GitHub Actions</span></div>
+      <div class="links"><a href="https://github.com/marvan5111/idcapture">github</a><span class="live" data-repo="marvan5111/idcapture"></span></div>
+    </article>
+
+    <article class="card wide rv" data-t="software">
+      <div class="meta">Python · PostgreSQL · backend · Dec 2026</div>
+      <h3>kybflow: orchestrating business-verification checks across vendors</h3>
+      <div class="metric"><b>12 to 90 cases/s</b><span>from 1 to 16 workers, local mock vendors with 20 ms delay on 2 cores</span></div>
+      <p>A service that runs registry, sanctions and identity checks on a business, normalizes three different vendor formats, decides approve, reject or manual review, and sends a signed webhook.</p>
+      <ul>
+        <li>Job queue on Postgres (SKIP LOCKED, visibility timeout, backoff, dead-letter), so a case and its jobs are created in one transaction. Per-vendor circuit breaker; idempotency keys with conflict detection.</li>
+        <li>27 tests against a real Postgres in CI, including 8 workers finishing the same case at once (exactly one decision) and vendors that fail, time out or return HTML. Checked by breaking the code six ways.</li>
+        <li>Vendors and the sanctions list are synthetic mocks. The queue is Postgres, not Kafka; the Docker files are not run in CI.</li>
+      </ul>
+      <div class="stack"><span>Python</span><span>PostgreSQL</span><span>FastAPI</span><span>Docker Compose</span><span>GitHub Actions</span></div>
+      <div class="links"><a href="https://github.com/marvan5111/kybflow">github</a><span class="live" data-repo="marvan5111/kybflow"></span></div>
     </article>
 
     <article class="card wide rv" data-t="software ml">
